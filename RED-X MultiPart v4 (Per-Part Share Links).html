@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED -X | Telegram Bot Media &amp; Link Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #07090f;
+            --bg-surface: #0d111a;
+            --bg-card: #141a28;
+            --bg-deep: #05070c;
+            --border-color: #243047;
+            --indigo-primary: #6366f1;
+            --indigo-dark: #4f46e5;
+            --violet-accent: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --rose: #f43f5e;
+            --rose-dark: #e11d48;
+            --amber: #fbbf24;
+            --sky: #38bdf8;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            line-height: 1.55;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; }
+
+        .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+        .container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 16px; }
+        .main-content { flex: 1; padding: 18px 0 56px; }
+
+        /* Sticky Header */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 35;
+            background: rgba(7, 9, 15, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 16px;
+        }
+        .header-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .icon-btn:hover { border-color: var(--indigo-primary); color: #a5b4fc; }
+
+        .brand-box { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; min-width: 0; }
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--indigo-primary), var(--violet-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+            flex-shrink: 0;
+        }
+        .brand-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.1; white-space: nowrap; }
+        .brand-title span { color: #818cf8; }
+        .brand-sub { margin: 2px 0 0; font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+        .cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            color: #c7d2fe;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            max-width: 145px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cat-pill:hover { background: rgba(99, 102, 241, 0.28); }
+
+        .lang-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            color: #6ee7b7;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .lang-toggle-btn:hover { background: rgba(16, 185, 129, 0.25); color: #fff; }
+
+        .search-box { position: relative; width: 115px; }
+        @media (min-width: 640px) { .search-box { width: 220px; } }
+        .search-input {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 9px 12px 9px 34px;
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-input:focus { border-color: var(--indigo-primary); }
+        .search-svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        /* Slide-out Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(5, 7, 12, 0.84);
+            backdrop-filter: blur(4px);
+            display: none;
+        }
+        .drawer-backdrop.open { display: block; }
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 70;
+            width: 300px;
+            max-width: 86vw;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-color);
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
+        }
+        .side-drawer.open { transform: translateX(0); }
+        .drawer-head {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .drawer-body { padding: 16px; overflow-y: auto; flex: 1; }
+        .drawer-section-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 0 0 10px 6px;
+        }
+        .drawer-list { display: flex; flex-direction: column; gap: 6px; }
+        .drawer-item-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .drawer-item-btn:hover { background: var(--bg-card); color: #fff; }
+        .drawer-item-btn.active {
+            background: linear-gradient(135deg, var(--indigo-primary), var(--indigo-dark));
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+        }
+        .drawer-foot { padding: 14px 16px; border-top: 1px solid var(--border-color); background: var(--bg-deep); }
+        .drawer-admin-btn {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .drawer-admin-btn:hover { border-color: var(--indigo-primary); color: #a5b4fc; }
+
+        /* Focus Post Banner (when opened via ?post=<id>&part=<idx>) */
+        .focus-post-banner {
+            margin-bottom: 22px;
+            background: linear-gradient(145deg, var(--bg-card), rgba(13, 17, 26, 0.96));
+            border: 1px solid rgba(99, 102, 241, 0.55);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        }
+        .focus-post-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: center;
+        }
+        @media (min-width: 768px) { .focus-post-grid { grid-template-columns: 1.15fr 1fr; } }
+        .focus-thumb-box {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .focus-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* Compact Multi-Part Pills + Per-Part Link Copy */
+        .parts-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 10px;
+        }
+        .part-chip-group {
+            display: inline-flex;
+            align-items: stretch;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            background: rgba(13, 17, 26, 0.95);
+        }
+        .part-chip-group.active {
+            border-color: #a5b4fc;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+        .part-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .part-chip:hover {
+            color: #fff;
+            background: rgba(56, 189, 248, 0.14);
+        }
+        .part-chip-group.active .part-chip {
+            background: linear-gradient(135deg, var(--indigo-primary), var(--indigo-dark));
+            color: #fff;
+        }
+        .part-chip-thumb {
+            width: 18px;
+            height: 12px;
+            border-radius: 3px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .part-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 8px;
+            background: rgba(20, 26, 40, 0.95);
+            border: none;
+            border-left: 1px solid rgba(99, 102, 241, 0.35);
+            color: #7dd3fc;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .part-copy-btn:hover {
+            background: rgba(56, 189, 248, 0.25);
+            color: #fff;
+        }
+
+        .part-link-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 0 12px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+        }
+        .part-link-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        /* Banners */
+        .info-banner {
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--indigo-primary);
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .info-banner h2 { margin: 0; font-size: 17px; font-weight: 800; color: #fff; }
+        .info-banner p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+
+        .expose-shortcut-banner {
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(20, 26, 40, 0.95), rgba(30, 27, 75, 0.72));
+            border: 1px solid rgba(139, 92, 246, 0.42);
+            border-left: 4px solid var(--violet-accent);
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .expose-shortcut-banner h3 { margin: 0; font-size: 15px; font-weight: 800; color: #fff; }
+        .expose-shortcut-banner p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
+
+        /* Grid & Cards */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 20px;
+        }
+        @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .media-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .media-card:hover {
+            border-color: var(--indigo-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.35);
+        }
+        .card-viewport {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: var(--bg-deep);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .card-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .swipe-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .swipe-track::-webkit-scrollbar { display: none; }
+        .swipe-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            position: relative;
+            cursor: pointer;
+        }
+        .swipe-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .card-overlay-grad {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 9, 15, 0.82), transparent 55%);
+            pointer-events: none;
+        }
+        .card-cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(7, 9, 15, 0.88);
+            border: 1px solid var(--border-color);
+            font-size: 11px;
+            font-weight: 700;
+            color: #a5b4fc;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .card-link-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(7, 9, 15, 0.88);
+            border: 1px solid var(--border-color);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 6;
+        }
+        .card-link-btn:hover { background: var(--indigo-primary); border-color: var(--indigo-primary); color: #fff; }
+
+        .tg-badge-pill {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(7, 9, 15, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            color: #7dd3fc;
+            font-size: 11px;
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .slide-counter-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(7, 9, 15, 0.88);
+            border: 1px solid rgba(99, 102, 241, 0.65);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .card-content {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .card-heading {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-bottom {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Buttons & Forms */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 11px;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-indigo { background: linear-gradient(135deg, var(--indigo-primary), var(--indigo-dark)); color: #fff; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35); }
+        .btn-emerald { background: linear-gradient(135deg, var(--emerald-dark), #0d9488); color: #fff; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3); }
+        .btn-sky { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3); }
+        .btn-slate { background: var(--bg-surface); color: #e2e8f0; border: 1px solid var(--border-color); }
+        .btn-slate:hover:not(:disabled) { border-color: var(--indigo-primary); color: #fff; }
+        .btn-danger { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+        .btn-danger:hover:not(:disabled) { background: var(--rose-dark); color: #fff; }
+        .btn-locked { background: var(--bg-surface); color: #64748b; border: 1px solid var(--border-color); cursor: not-allowed; }
+        .btn-block { width: 100%; padding: 13px; font-size: 13px; }
+
+        .field-group { margin-bottom: 14px; }
+        .field-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+        .input-field {
+            width: 100%;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #fff;
+            outline: none;
+        }
+        .input-field:focus { border-color: var(--indigo-primary); }
+
+        .upload-dropzone {
+            display: block;
+            border: 2px dashed var(--border-color);
+            border-radius: 14px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(5, 7, 12, 0.72);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .upload-dropzone:hover { border-color: var(--indigo-primary); background: rgba(99, 102, 241, 0.08); }
+
+        .part-row-card {
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .tg-upload-progress-wrap {
+            margin-top: 12px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .tg-progress-bar-bg { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 6px; }
+        .tg-progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sky), var(--emerald)); transition: width 0.25s ease; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(5, 7, 12, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(99, 102, 241, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.92);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .split-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        @media (min-width: 768px) { .split-grid { grid-template-columns: 1fr 1fr; } }
+
+        .admin-tabs-bar {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-deep);
+            padding: 0 12px;
+            overflow-x: auto;
+            gap: 4px;
+        }
+        .admin-tab-btn {
+            padding: 12px 14px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .admin-tab-btn.active { border-bottom-color: var(--indigo-primary); color: #a5b4fc; }
+
+        .toast-stack {
+            position: fixed;
+            top: 78px;
+            right: 16px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+            width: calc(100% - 32px);
+            pointer-events: none;
+        }
+        .toast-msg {
+            pointer-events: auto;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.8);
+            transition: opacity 0.25s ease;
+        }
+        .toast-ok { background: var(--bg-card); border: 1px solid var(--indigo-primary); color: #f8fafc; }
+        .toast-err { background: #4c0519; border: 1px solid var(--rose); color: #ffe4e6; }
+
+        .app-footer { border-top: 1px solid var(--border-color); background: var(--bg-surface); padding: 16px; font-size: 12px; color: var(--text-muted); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <div id="toastStack" class="toast-stack"></div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="container header-row">
+            <div class="header-group">
+                <button type="button" id="openDrawerBtn" class="icon-btn" aria-label="Open Categories">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div id="brandLogoBox" class="brand-box">
+                    <div class="brand-badge">X</div>
+                    <div>
+                        <h1 class="brand-title">RED <span>-X</span></h1>
+                        <p class="brand-sub" id="brandSubText">Telegram Bot Vault</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-group">
+                <button type="button" id="langSwitchBtn" class="lang-toggle-btn" title="Switch Language / භාෂාව මාරු කරන්න">
+                    <span>🌐</span>
+                    <span id="langSwitchLabel">SI</span>
+                </button>
+                <button type="button" id="headerCatPillBtn" class="cat-pill">
+                    <span>☰</span>
+                    <span id="activeCatLabel">All</span>
+                </button>
+                <div class="search-box">
+                    <svg class="search-svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="සොයන්න...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SLIDE-OUT DRAWER -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="sideDrawer" class="side-drawer">
+        <div style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+            <div class="drawer-head">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="brand-badge" style="width:32px; height:32px; font-size:14px; border-radius:9px;">X</div>
+                    <strong style="font-size:16px; color:#fff;">RED <span style="color:#818cf8;">-X</span></strong>
+                </div>
+                <button type="button" id="closeDrawerBtn" class="icon-btn" style="width:34px; height:34px;">✕</button>
+            </div>
+            <div class="drawer-body">
+                <p class="drawer-section-label" id="drawerCatLabel">Categories (කැටගරි)</p>
+                <nav id="drawerNavList" class="drawer-list"></nav>
+            </div>
+        </div>
+        <div class="drawer-foot">
+            <button type="button" id="drawerAdminBtn" class="drawer-admin-btn">
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <span>🔒</span>
+                    <span id="drawerAdminLabel">Admin Panel</span>
+                </span>
+                <span>›</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="container main-content">
+        <!-- DIRECT LINK THUMBNAIL FOCUS VIEW (?post=<id>&part=<idx>) -->
+        <section id="focusPostBanner" class="focus-post-banner hidden" aria-label="Selected Post">
+            <div class="focus-post-grid">
+                <div id="focusThumbBox" class="focus-thumb-box">
+                    <img id="focusThumbImg" src="" alt="Thumbnail">
+                </div>
+                <div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                        <span id="focusCatBadge" style="padding:4px 10px; border-radius:8px; background:rgba(99,102,241,0.2); border:1px solid rgba(99,102,241,0.45); color:#c7d2fe; font-size:11px; font-weight:800;">Category</span>
+                        <button type="button" id="clearFocusPostBtn" class="btn btn-slate" style="padding:5px 10px; font-size:11px;">All Feed</button>
+                    </div>
+                    <h2 id="focusTitle" style="margin:0 0 6px; font-size:20px; font-weight:800; color:#fff;"></h2>
+                    <p id="focusDesc" style="margin:0 0 10px; font-size:13px; color:var(--text-muted);"></p>
+
+                    <!-- Compact Multi-Part Pills + Per-Part Link Copy -->
+                    <div id="focusPartsStrip" class="parts-strip hidden" aria-label="Video Parts"></div>
+
+                    <!-- Dedicated Share Link Box for Active Part -->
+                    <div id="focusPartLinkBox" class="part-link-box hidden">
+                        <input type="text" id="focusPartLinkInput" class="part-link-input" readonly>
+                        <button type="button" id="focusCopyPartLinkBtn" class="btn btn-sky" style="padding:5px 10px; font-size:11px; white-space:nowrap;">Copy Part Link</button>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                        <button type="button" id="focusActionBtn" class="btn btn-sky" style="padding:12px 20px; font-size:13px;">Watch via Telegram Bot</button>
+                        <button type="button" id="focusCopyLinkBtn" class="btn btn-slate" style="padding:12px 16px; font-size:13px;">Copy Post Link</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Hero Banner -->
+        <div id="homeInfoBanner" class="info-banner">
+            <div>
+                <h2 id="heroBannerTitle">RED -X Telegram Bot Collection</h2>
+                <p id="heroBannerDesc">Thumbnail click කර Ads 2 බලා Telegram Bot හරහා වීඩියෝ නරඹන්න.</p>
+            </div>
+            <button type="button" id="bannerCatBtn" class="cat-pill">කැටගරි තෝරන්න ☰</button>
+        </div>
+
+        <!-- Compact Expose Shortcut Card -->
+        <div id="homeExposeBanner" class="expose-shortcut-banner">
+            <div>
+                <h3 id="exposeBannerTitle">ඔයාලගෙ ඒවත් අපිට එවන්න (Expose) 📤</h3>
+                <p id="exposeBannerDesc">ඔබේ වීඩියෝව හෝ ඡායාරූපය මෙතැනින් කෙලින්ම Upload කර විස්තරයක් සමඟ Submit කරන්න.</p>
+            </div>
+            <button type="button" id="bannerExposeBtn" class="btn btn-indigo">ඔයාලගෙ ඒවත් එවන්න ›</button>
+        </div>
+
+        <!-- DIRECT MEDIA UPLOAD TO TELEGRAM BOT (EXPOSE SECTION) -->
+        <section id="exposeSection" class="hidden">
+            <div style="background:var(--bg-card); border:1px solid rgba(99,102,241,0.45); border-radius:20px; padding:22px; margin-bottom:28px; max-width:680px; margin-left:auto; margin-right:auto;">
+                <div style="border-bottom:1px solid var(--border-color); padding-bottom:14px; margin-bottom:18px;">
+                    <span style="display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.42); color:var(--emerald); font-size:10px; font-weight:800; text-transform:uppercase;">Direct Upload Portal</span>
+                    <h2 id="exposeFormTitle" style="margin:8px 0 6px; font-size:20px; font-weight:800; color:#fff;">ඔයාලගෙ ඒවත් එවන්න (Expose)</h2>
+                    <p id="exposeFormDesc" style="margin:0; font-size:13px; color:#e2e8f0;">
+                        ඔබේ වීඩියෝව හෝ ඡායාරූපය තෝරා විස්තරයක් සඳහන් කර Submit කරන්න. එය ස්වයංක්‍රීයව Telegram Bot වෙත යොමු වේ.
+                    </p>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" id="exposeFileLabel">1. වීඩියෝවක් හෝ ඡායාරූපයක් තෝරන්න (Select Video or Photo) *</label>
+                    <label class="upload-dropzone" id="exposeDropzoneLabel">
+                        <input type="file" id="exposeMediaFileInput" accept="video/*,image/*" class="hidden">
+                        <div style="font-size:28px; margin-bottom:6px;">📁</div>
+                        <span id="exposeDropzoneTitle" style="font-size:13px; font-weight:800; color:#fff; display:block;">වීඩියෝවක් හෝ පින්තූරයක් තෝරාගැනීමට මෙතැන ක්ලික් කරන්න</span>
+                        <span id="exposeDropzoneSub" style="font-size:11px; color:var(--text-muted); margin-top:4px; display:block;">MP4, MOV, JPG, PNG (Max 50MB)</span>
+                    </label>
+
+                    <div id="exposeSelectedPreviewBox" class="hidden" style="margin-top:12px; padding:12px; border-radius:12px; background:var(--bg-deep); border:1px solid var(--indigo-primary); display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                            <span id="exposeFileTypeBadge" style="padding:4px 8px; border-radius:6px; background:rgba(99,102,241,0.25); color:#a5b4fc; font-size:11px; font-weight:800;">FILE</span>
+                            <div style="min-width:0;">
+                                <div id="exposeSelectedFileName" style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">filename.mp4</div>
+                                <div id="exposeSelectedFileSize" style="font-size:11px; color:var(--emerald);">0.0 MB</div>
+                            </div>
+                        </div>
+                        <button type="button" id="exposeRemoveFileBtn" class="btn btn-danger" style="padding:5px 10px; font-size:11px;">ඉවත් කරන්න</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" id="exposeStep2Label">2. ඒ පිළිබඳ විස්තරයක් සඳහන් කරන්න (Description) *</label>
+                    <textarea id="exposeDescInput" rows="3" class="input-field" placeholder="වීඩියෝව හෝ ඡායාරූපය පිළිබඳ විස්තරය මෙහි ලියන්න..."></textarea>
+                </div>
+
+                <div id="tgUploadProgressWrap" class="tg-upload-progress-wrap hidden">
+                    <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:#e2e8f0;">
+                        <span id="tgUploadStatusText">Uploading...</span>
+                        <span id="tgUploadPercentText">0%</span>
+                    </div>
+                    <div class="tg-progress-bar-bg">
+                        <div id="tgProgressBarFill" class="tg-progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="button" id="submitExposeMediaBtn" class="btn btn-emerald btn-block" style="font-size:14px; padding:14px;">
+                        <span>📤 Submit &amp; Send Now</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLIC GALLERY GRID -->
+        <div id="publicGalleryGrid" class="gallery-grid"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="galleryEmptyState" class="hidden" style="text-align:center; padding:60px 16px;">
+            <h3 id="emptyTitleText" style="margin:0; font-size:16px; color:#cbd5e1;">කිසිවක් හමු නොවීය</h3>
+            <p id="emptyDescText" style="margin:6px 0 0; font-size:12px; color:var(--text-muted);">මෙම කැටගරියේ දැනට අන්තර්ගතයන් නොමැත.</p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>&copy; 2026 RED -X Telegram Bot Vault</span>
+            <button type="button" id="footerAdminBtn" style="background:none; border:none; color:var(--text-muted); font-size:11px; cursor:pointer;">Admin</button>
+        </div>
+    </footer>
+</div>
+
+<!-- MODAL 1: FULLSCREEN SWIPEABLE PHOTO LIGHTBOX -->
+<div id="lightboxModal" class="modal-backdrop">
+    <div style="max-width:880px; width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
+            <div>
+                <h3 id="lightboxTitle" style="margin:0; color:#fff; font-size:16px; font-weight:700;"></h3>
+                <span id="lightboxCounter" style="font-size:11px; color:#a5b4fc; font-weight:700;"></span>
+            </div>
+            <button type="button" id="closeLightboxBtn" class="icon-btn" style="width:36px; height:36px; border-radius:999px;">✕</button>
+        </div>
+
+        <div id="lightboxSwipeArea" style="position:relative; width:100%; border-radius:16px; overflow:hidden; border:1px solid var(--border-color); background:var(--bg-card); height:65vh; display:flex; align-items:center; justify-content:center;">
+            <img id="lightboxImg" src="" alt="Preview" style="max-height:63vh; max-width:100%; object-fit:contain; display:block; user-select:none;">
+        </div>
+
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px;">
+            <a id="lightboxLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo" style="padding:12px 24px; font-size:14px;">Open Link ↗</a>
+            <button type="button" id="lightboxCloseFooterBtn" class="btn btn-slate" style="padding:12px 20px;">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 2: 2-AD UNLOCK MODAL -> TELEGRAM BOT (WITH PART SELECTOR & PER-PART LINK) -->
+<div id="unlockModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:460px;">
+        <div style="position:relative; height:185px; background:var(--bg-deep);">
+            <img id="unlockThumbImg" src="" alt="Thumbnail" style="width:100%; height:100%; object-fit:cover; opacity:0.92;">
+            <div style="position:absolute; inset:0; background:linear-gradient(to top, var(--bg-card), rgba(20,26,40,0.35), transparent);"></div>
+            <button type="button" id="closeUnlockBtn" class="icon-btn" style="position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:999px;">✕</button>
+            <div style="position:absolute; bottom:12px; left:16px; right:16px;">
+                <span id="unlockReqBadge" style="display:inline-block; padding:2px 9px; border-radius:999px; background:var(--indigo-primary); color:#fff; font-size:10px; font-weight:800; text-transform:uppercase;">2 Ads Required</span>
+                <h3 id="unlockTitle" style="margin:5px 0 0; color:#fff; font-size:16px; font-weight:700;"></h3>
+            </div>
+        </div>
+
+        <div style="padding:20px;">
+            <div id="unlockPartsStrip" class="parts-strip hidden" aria-label="Parts"></div>
+
+            <div id="unlockPartLinkBox" class="part-link-box hidden">
+                <input type="text" id="unlockPartLinkInput" class="part-link-input" readonly>
+                <button type="button" id="unlockCopyPartLinkBtn" class="btn btn-slate" style="padding:4px 9px; font-size:10px; white-space:nowrap;">Copy Link</button>
+            </div>
+
+            <p id="unlockSubtitle" style="margin:0 0 14px; font-size:12px; color:var(--text-muted);">Telegram Bot හරහා වීඩියෝව නැරඹීමට පහත දැන්වීම් 2 නරඹන්න:</p>
+
+            <div id="step1Card" style="padding:14px; border-radius:14px; background:rgba(7,9,15,0.85); border:1px solid rgba(99,102,241,0.55); display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="width:32px; height:32px; border-radius:9px; background:rgba(99,102,241,0.22); color:#a5b4fc; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+                    <div>
+                        <h4 id="step1Heading" style="margin:0; font-size:13px; font-weight:700; color:#fff;">පළමු දැන්වීම (Ad 1)</h4>
+                        <p id="step1Msg" style="margin:2px 0 0; font-size:11px; color:var(--text-muted);">ක්ලික් කර රැඳී සිටින්න</p>
+                    </div>
+                </div>
+                <button id="watchAd1Btn" type="button" class="btn btn-indigo">Watch Ad 1</button>
+            </div>
+
+            <div id="step2Card" style="padding:14px; border-radius:14px; background:rgba(7,9,15,0.5); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; gap:10px; opacity:0.6; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="width:32px; height:32px; border-radius:9px; background:var(--bg-surface); color:#64748b; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+                    <div>
+                        <h4 id="step2Heading" style="margin:0; font-size:13px; font-weight:700; color:#fff;">දෙවන දැන්වීම (Ad 2)</h4>
+                        <p id="step2Msg" style="margin:2px 0 0; font-size:11px; color:var(--text-muted);">Ad 1 අවසන් වූ පසු සක්‍රීය වේ</p>
+                    </div>
+                </div>
+                <button id="watchAd2Btn" type="button" disabled class="btn btn-locked">Locked</button>
+            </div>
+
+            <button id="finalUnlockBtn" type="button" disabled class="btn btn-locked btn-block">
+                <span>Open Telegram Bot (Locked)</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 3: ADMIN PIN LOGIN -->
+<div id="pinModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:340px; padding:24px; text-align:center;">
+        <div style="width:48px; height:48px; border-radius:14px; background:rgba(99,102,241,0.2); border:1px solid rgba(99,102,241,0.45); color:#a5b4fc; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:20px;">🔒</div>
+        <h3 style="margin:0; font-size:17px; font-weight:800; color:#fff;">RED -X Admin Login</h3>
+        <p style="margin:4px 0 16px; font-size:12px; color:var(--text-muted);">Admin PIN අංකය ඇතුළත් කරන්න</p>
+        <input type="password" id="pinInput" maxlength="8" inputmode="numeric" placeholder="••••" class="input-field" style="text-align:center; letter-spacing:0.4em; font-size:18px; font-weight:800; margin-bottom:16px;">
+        <div style="display:flex; gap:10px;">
+            <button type="button" id="cancelPinBtn" class="btn btn-slate" style="flex:1;">Cancel</button>
+            <button type="button" id="verifyPinBtn" class="btn btn-indigo" style="flex:1;">Unlock</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 4: ADMIN PANEL DASHBOARD -->
+<div id="adminModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:1000px; margin:auto;">
+        <div style="padding:16px 20px; background:var(--bg-deep); border-bottom:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="width:10px; height:10px; border-radius:999px; background:var(--indigo-primary);"></span>
+                <h3 style="margin:0; font-size:16px; font-weight:800; color:#fff;">RED -X Admin Dashboard</h3>
+                <span id="jsonbinSyncBadge" style="font-size:10px; padding:3px 8px; border-radius:999px; background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:var(--emerald); font-weight:800;">Per-Part Links + JSONBin</span>
+            </div>
+            <button type="button" id="closeAdminBtn" class="btn btn-danger" style="padding:6px 12px;">Close</button>
+        </div>
+
+        <div class="admin-tabs-bar">
+            <button type="button" class="admin-tab-btn active" data-tab="1">1. Telegram Bot Video Manager ✈️</button>
+            <button type="button" class="admin-tab-btn" data-tab="2">2. Photo Upload (Free / Ads)</button>
+            <button type="button" class="admin-tab-btn" data-tab="3">3. Manage &amp; Edit Posts (<span id="adminPostsCountBadge">0</span>)</button>
+            <button type="button" class="admin-tab-btn" data-tab="5">4. Categories (කැටගරි) 📂</button>
+            <button type="button" class="admin-tab-btn" data-tab="4">5. Supabase, JSONBin, Bot &amp; Ads ☁️</button>
+        </div>
+
+        <div style="padding:20px; max-height:78vh; overflow-y:auto;">
+            <!-- TAB 1: TELEGRAM BOT VIDEO + MULTI-PARTS -->
+            <div id="adminTab1" class="admin-tab-panel">
+                <div style="background:rgba(20,26,40,0.95); border:1px solid rgba(99,102,241,0.5); border-radius:16px; padding:18px; margin-bottom:16px;">
+                    <div style="margin-bottom:14px;">
+                        <span style="display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:var(--sky); font-size:10px; font-weight:800; text-transform:uppercase;">Multi-Part Telegram Bot Links &bull; Shared Main Thumbnail</span>
+                        <h4 style="margin:6px 0 2px; font-size:16px; font-weight:800; color:#fff;">Telegram Bot Video + Parts (Part 1, Part 2, Part 3, Part 4...)</h4>
+                        <p style="margin:0; font-size:12px; color:var(--text-muted);">ප්‍රධාන වීඩියෝවේ Thumbnail එක සියලුම parts වලට පෙන්වයි. Publish කළ පසු හැම Part එකකටම වෙනම share link එකක් ලැබේ.</p>
+                    </div>
+
+                    <div class="split-grid">
+                        <div>
+                            <div class="field-group">
+                                <label class="field-label">1. Part 1 Telegram Bot Link (https://t.me/...) *</label>
+                                <input type="url" id="tgVideoLinkInput" class="input-field" placeholder="https://t.me/your_bot?start=part1">
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label">2. වීඩියෝවේ මාතෘකාව (Title *)</label>
+                                <input type="text" id="tgVideoTitleInput" class="input-field" placeholder="වීඩියෝවේ නම ඇතුළත් කරන්න...">
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label">3. කැටගරිය (Category)</label>
+                                <select id="tgCategorySelect" class="input-field"></select>
+                            </div>
+
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label class="field-label">4. ප්‍රධාන Thumbnail URL (Google Drive / Direct URL / Supabase) *</label>
+                                <label class="upload-dropzone" style="padding:12px;">
+                                    <input type="file" id="tgThumbFileInput" accept="image/*" class="hidden">
+                                    <span id="tgThumbUploadStatus" style="font-size:12px; font-weight:700; color:var(--sky); display:block;">Optional: Auto-upload to Supabase Redx</span>
+                                </label>
+                                <input type="url" id="tgThumbUrlInput" class="input-field" style="margin-top:8px;" placeholder="https://drive.google.com/thumbnail?id=...&sz=w1000">
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <div class="field-group">
+                                    <label class="field-label" style="color:var(--sky);">Extra Parts (Part 2, Part 3, Part 4...)</label>
+                                    <div id="tgExtraPartsContainer"></div>
+                                    <button type="button" id="addTgPartBtn" class="btn btn-slate" style="margin-top:6px; width:100%;">+ Add Part (Part 2, 3, 4...)</button>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" style="color:var(--amber);">5. ඇඩ් ගණන (Required Ads)</label>
+                                    <select id="tgAdModeSelect" class="input-field" style="border-color:rgba(251,191,36,0.55); font-weight:700;">
+                                        <option value="2">2 Ads — Watch Ad 1 &amp; Ad 2 then Open Telegram Bot</option>
+                                        <option value="1">1 Ad — Watch Ad 1 then Open Telegram Bot</option>
+                                        <option value="0">0 Ads — Free Direct Telegram Bot Link</option>
+                                    </select>
+                                </div>
+
+                                <div class="split-grid" style="gap:10px;">
+                                    <div class="field-group" style="margin-bottom:0;">
+                                        <label class="field-label" style="color:#a5b4fc;">Ad 1 Link (Optional)</label>
+                                        <input type="url" id="tgAd1Input" class="input-field" placeholder="https://...">
+                                    </div>
+                                    <div class="field-group" style="margin-bottom:0;">
+                                        <label class="field-label" style="color:#c4b5fd;">Ad 2 Link (Optional)</label>
+                                        <input type="url" id="tgAd2Input" class="input-field" placeholder="https://...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" id="publishTgVideoBtn" class="btn btn-emerald btn-block" style="margin-top:14px;">
+                                <span>+ Publish &amp; Sync to JSONBin ☁️</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PHOTO UPLOAD -->
+            <div id="adminTab2" class="admin-tab-panel hidden">
+                <div class="split-grid" style="background:rgba(13,17,26,0.85); padding:18px; border-radius:16px; border:1px solid rgba(16,185,129,0.42);">
+                    <div>
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                            <label class="field-label" style="margin:0; color:var(--emerald);">Photos Upload</label>
+                            <span style="font-size:10px; padding:2px 8px; border-radius:6px; background:rgba(16,185,129,0.16); color:var(--emerald); font-weight:700;">Swipeable Row</span>
+                        </div>
+                        <label class="upload-dropzone" style="margin-bottom:10px;">
+                            <input type="file" id="photoCoverFilesInput" accept="image/*" multiple class="hidden">
+                            <span style="font-size:12px; font-weight:700; color:var(--emerald); display:block;">ඡායාරූප කිහිපයක් එකවර තෝරන්න</span>
+                        </label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="url" id="photoUrlAddInput" class="input-field" placeholder="හෝ Photo URL එක දමා + Add ඔබන්න">
+                            <button type="button" id="addPhotoUrlBtn" class="btn btn-slate" style="white-space:nowrap;">+ Add URL</button>
+                        </div>
+
+                        <div id="photoBatchBox" class="hidden" style="margin-top:12px; border-radius:12px; padding:10px; border:1px solid var(--border-color); background:var(--bg-deep);">
+                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                                <span id="photoBatchLabel" style="font-size:11px; font-weight:700; color:var(--emerald);">0 photos selected</span>
+                                <button type="button" id="clearPhotoBatchBtn" class="btn btn-danger" style="padding:4px 9px; font-size:11px;">Clear All</button>
+                            </div>
+                            <div id="photoBatchContainer" style="display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="field-group">
+                            <label class="field-label">කැටගරිය *</label>
+                            <select id="photoCategorySelect" class="input-field"></select>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">මාතෘකාව (Photo Album Title *)</label>
+                            <input type="text" id="photoTitleInput" class="input-field" placeholder="ඡායාරූප එකතුවේ මාතෘකාව...">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Default Target URL *</label>
+                            <input type="url" id="photoDefaultTargetInput" class="input-field" placeholder="https://...">
+                        </div>
+                        <div class="split-grid" style="gap:10px; margin-bottom:14px;">
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label class="field-label" style="color:#6ee7b7;">Ad 1 Link (Optional)</label>
+                                <input type="url" id="photoDefaultAd1Input" class="input-field" placeholder="https://...">
+                            </div>
+                            <div class="field-group" style="margin-bottom:0;">
+                                <label class="field-label" style="color:#6ee7b7;">Ad 2 Link (Optional)</label>
+                                <input type="url" id="photoDefaultAd2Input" class="input-field" placeholder="https://...">
+                            </div>
+                        </div>
+                        <button type="button" id="publishPhotoBtn" class="btn btn-emerald btn-block">+ Publish &amp; Auto-Sync Photos ☁️</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: MANAGE POSTS -->
+            <div id="adminTab3" class="admin-tab-panel hidden">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px;">
+                    <h4 style="margin:0; font-size:13px; font-weight:800; color:#fff;">Published Posts &amp; Per-Part Share Links</h4>
+                    <button type="button" id="manualForceSyncBtn" class="btn btn-sky" style="padding:6px 12px; font-size:11px;">☁️ Sync All Now to JSONBin</button>
+                </div>
+                <div id="adminPostsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <!-- TAB 5: CATEGORIES -->
+            <div id="adminTab5" class="admin-tab-panel hidden">
+                <div style="background:rgba(20,26,40,0.95); border:1px solid rgba(99,102,241,0.5); border-radius:16px; padding:18px; margin-bottom:16px;">
+                    <h4 style="margin:0 0 4px; font-size:15px; font-weight:800; color:#fff;">නව කැටගරියක් එකතු කරන්න</h4>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+                        <input type="text" id="newCategoryNameInput" class="input-field" style="flex:1; min-width:210px;" placeholder="නව කැටගරියේ නම...">
+                        <button type="button" id="addNewCategoryBtn" class="btn btn-indigo" style="padding:10px 20px; white-space:nowrap;">+ Add Category</button>
+                    </div>
+                </div>
+                <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:16px; padding:16px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                        <h4 style="margin:0; font-size:13px; font-weight:800; color:#fff;">Active Categories</h4>
+                        <span id="adminCategoriesCountBadge" style="font-size:11px; color:#a5b4fc; font-weight:700;">0 Categories</span>
+                    </div>
+                    <div id="adminCategoriesList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SETTINGS -->
+            <div id="adminTab4" class="admin-tab-panel hidden">
+                <div style="padding:16px; border-radius:14px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.45); margin-bottom:16px;">
+                    <h4 style="margin:0 0 6px; font-size:14px; font-weight:800; color:#a5b4fc;">🗄️ Supabase Storage Settings (Optional)</h4>
+                    <div class="split-grid">
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Supabase Project URL</label>
+                            <input type="url" id="setSupabaseUrlInput" class="input-field">
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Bucket Name</label>
+                            <input type="text" id="setSupabaseBucketInput" class="input-field">
+                        </div>
+                    </div>
+                    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+                        <label class="field-label">Supabase Publishable / Anon Key</label>
+                        <input type="password" id="setSupabaseKeyInput" class="input-field">
+                    </div>
+                </div>
+
+                <div style="padding:16px; border-radius:14px; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.45); margin-bottom:16px;">
+                    <h4 style="margin:0 0 6px; font-size:14px; font-weight:800; color:var(--sky);">✈️ Telegram Bot Expose Upload Settings</h4>
+                    <div class="split-grid">
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Telegram Bot Token</label>
+                            <input type="text" id="setTelegramBotTokenInput" class="input-field">
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Telegram Chat ID / Channel ID</label>
+                            <input type="text" id="setTelegramChatIdInput" class="input-field">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="padding:16px; border-radius:14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.4); margin-bottom:16px;">
+                    <h4 style="margin:0 0 6px; font-size:14px; font-weight:800; color:var(--emerald);">☁️ JSONBin Cloud Auto-Sync Settings</h4>
+                    <div class="split-grid">
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">JSONBin Bin ID</label>
+                            <input type="text" id="setJsonBinIdInput" class="input-field">
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">JSONBin X-Master-Key</label>
+                            <input type="password" id="setJsonBinMasterKeyInput" class="input-field">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-grid" style="margin-bottom:16px;">
+                    <div class="field-group"><label class="field-label">Admin PIN</label><input type="text" id="setPinInput" maxlength="8" class="input-field"></div>
+                    <div class="field-group"><label class="field-label">Ad Countdown Seconds</label><input type="number" id="setCountdownInput" min="3" max="60" class="input-field"></div>
+                    <div class="field-group"><label class="field-label">Global Fallback Ad 1 URL</label><input type="url" id="setAd1Input" class="input-field"></div>
+                    <div class="field-group"><label class="field-label">Global Fallback Ad 2 URL</label><input type="url" id="setAd2Input" class="input-field"></div>
+                </div>
+
+                <button type="button" id="saveSettingsBtn" class="btn btn-emerald" style="padding:12px 24px;">Save &amp; Sync Settings ☁️</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL 5: EDIT POST (WITH MULTI-PART EDITOR & PER-PART LINK COPY) -->
+<div id="editPostModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:560px; padding:20px; max-height:90vh; overflow-y:auto;">
+        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:12px; margin-bottom:14px;">
+            <h3 style="margin:0; font-size:16px; font-weight:800; color:#fff;">Edit Post &amp; Part Links</h3>
+            <button type="button" id="closeEditPostBtn" class="icon-btn" style="width:32px; height:32px;">✕</button>
+        </div>
+        <div class="field-group"><label class="field-label">Title</label><input type="text" id="editPostTitleInput" class="input-field"></div>
+        <div class="field-group"><label class="field-label">Category</label><select id="editPostCategorySelect" class="input-field"></select></div>
+        <div id="editPostTelegramFields">
+            <div class="field-group"><label class="field-label">Shared Thumbnail URL (Google Drive / Direct)</label><input type="url" id="editPostThumbInput" class="input-field"></div>
+            <div class="field-group">
+                <label class="field-label" style="color:var(--sky);">Parts (Part 1, Part 2, Part 3, Part 4...) + Share Links</label>
+                <div id="editPartsContainer"></div>
+                <button type="button" id="addEditPartBtn" class="btn btn-slate" style="margin-top:6px; width:100%;">+ Add Part</button>
+            </div>
+            <div class="field-group">
+                <label class="field-label" style="color:var(--amber);">Required Ads</label>
+                <select id="editPostRequiredAdsSelect" class="input-field">
+                    <option value="2">2 Ads</option>
+                    <option value="1">1 Ad</option>
+                    <option value="0">0 Ads (Free)</option>
+                </select>
+            </div>
+            <div class="split-grid" style="gap:10px; margin-bottom:14px;">
+                <div class="field-group" style="margin-bottom:0;"><label class="field-label">Ad 1 Link</label><input type="url" id="editPostAd1Input" class="input-field"></div>
+                <div class="field-group" style="margin-bottom:0;"><label class="field-label">Ad 2 Link</label><input type="url" id="editPostAd2Input" class="input-field"></div>
+            </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button type="button" id="cancelEditPostBtn" class="btn btn-slate" style="flex:1;">Cancel</button>
+            <button type="button" id="saveEditPostBtn" class="btn btn-emerald" style="flex:1;">Save &amp; Sync ☁️</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    const DB_NAME = 'RedXVaultDB_tg_v1';
+    const DB_VERSION = 1;
+    const STORE_POSTS = 'posts';
+    const STORE_KV = 'kv_store';
+    const SETTINGS_KEY = 'redx_settings_tg_v1';
+    const LANG_PREF_KEY = 'redx_ui_lang_v1';
+    const CATEGORIES_KEY = 'redx_custom_categories_v1';
+
+    const DEFAULT_JSONBIN_ID = '6b16fe3875de94618d49f4be';
+    const DEFAULT_JSONBIN_MASTER_KEY = '$2a$10$ny1i9UYBUyfSkn6UWzYz9ua4y4hvgkhE3n6olq/SSAHgiISu7hSBq';
+
+    const DEFAULT_SUPABASE_URL = "https://fpowhppqwaeffqibkwvy.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZwb3docHBxd2FlZmZxaWJrd3Z5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTU2MjMsImV4cCI6MjExMzg3MTYyM30.LTiOcZDWXYQBsXJfvo54uhu2skp5X5DP5Y6QDODe7IU";
+    const DEFAULT_SUPABASE_BUCKET = "Redx";
+
+    const PHOTO_CATEGORY = 'ෆොටෝස්';
+    const VIDEOS_CATEGORY = 'Videos';
+    const EXPOSE_CATEGORY = 'ඔයාලගෙ ඒවත් එවන්න(expose)';
+
+    const DEFAULT_PUBLIC_CATEGORIES = [
+        'ෆොටෝස්',
+        'Videos',
+        'අපිට එවපු ඒවා',
+        'ලංකාවේ ඒවා',
+        'පිටරට ඒවා',
+        'කටට ගන්න ඒවා'
+    ];
+
+    const UI_STRINGS = {
+        si: {
+            langBtnLabel: 'SI',
+            searchPlaceholder: 'සොයන්න...',
+            drawerCatLabel: 'Categories (කැටගරි)',
+            drawerAdminLabel: 'Admin Panel',
+            heroBannerTitle: 'RED -X Telegram Bot Collection',
+            heroBannerDesc: 'Thumbnail click කර Ads 2 බලා Telegram Bot හරහා වීඩියෝ නරඹන්න.',
+            bannerCatBtn: 'කැටගරි තෝරන්න ☰',
+            exposeBannerTitle: 'ඔයාලගෙ ඒවත් අපිට එවන්න (Expose) 📤',
+            exposeBannerDesc: 'ඔබේ වීඩියෝව හෝ ඡායාරූපය මෙතැනින් කෙලින්ම Upload කර විස්තරයක් සමඟ Submit කරන්න.',
+            bannerExposeBtn: 'ඔයාලගෙ ඒවත් එවන්න ›',
+            emptyTitleText: 'කිසිවක් හමු නොවීය',
+            emptyDescText: 'මෙම කැටගරියේ දැනට අන්තර්ගතයන් නොමැත.',
+            openBotBtn: 'Telegram Bot ↗',
+            unlockBtn: 'Unlock (2 Ads)',
+            freeViewText: 'Free View',
+            openLinkBtn: 'Open Link'
+        },
+        en: {
+            langBtnLabel: 'EN',
+            searchPlaceholder: 'Search...',
+            drawerCatLabel: 'Categories',
+            drawerAdminLabel: 'Admin Panel',
+            heroBannerTitle: 'RED -X Telegram Bot Collection',
+            heroBannerDesc: 'Click a thumbnail, watch the ads, and open the video in Telegram Bot.',
+            bannerCatBtn: 'Select Category ☰',
+            exposeBannerTitle: 'Upload Your Video or Photo (Expose) 📤',
+            exposeBannerDesc: 'Directly upload your video or photo with a description and submit it to us.',
+            bannerExposeBtn: 'Upload Now ›',
+            emptyTitleText: 'Nothing Found',
+            emptyDescText: 'No items are available in this category yet.',
+            openBotBtn: 'Telegram Bot ↗',
+            unlockBtn: 'Unlock (2 Ads)',
+            freeViewText: 'Free View',
+            openLinkBtn: 'Open Link'
+        }
+    };
+
+    let currentUiLang = 'si';
+    let PUBLIC_CATEGORIES = DEFAULT_PUBLIC_CATEGORIES.slice();
+    let CATEGORIES = ['All', ...PUBLIC_CATEGORIES, EXPOSE_CATEGORY];
+    let activeCategory = 'All';
+    let focusedPostId = null;
+    let selectedPartIndex = 0;
+    let cachedPosts = [];
+
+    let cachedSettings = {
+        ad1Url: 'https://example.com/ad1',
+        ad2Url: 'https://example.com/ad2',
+        countdownSeconds: 10,
+        pin: '1814',
+        jsonBinId: DEFAULT_JSONBIN_ID,
+        jsonBinMasterKey: DEFAULT_JSONBIN_MASTER_KEY,
+        telegramBotToken: '',
+        telegramChatId: '',
+        supabaseUrl: DEFAULT_SUPABASE_URL,
+        supabaseAnonKey: DEFAULT_SUPABASE_ANON_KEY,
+        supabaseBucket: DEFAULT_SUPABASE_BUCKET
+    };
+
+    let photoBatch = [];
+    let editPartsDraft = [];
+    let editingPostId = null;
+    let currentLightboxItem = null;
+    let currentUnlockData = null;
+    let ad1Completed = false;
+    let ad2Completed = false;
+    let countdownInterval = null;
+    let logoTapCounter = 0;
+    let logoTapResetTimer = null;
+    let selectedExposeFile = null;
+
+    function t(key) {
+        const dict = UI_STRINGS[currentUiLang] || UI_STRINGS.si;
+        return dict[key] || UI_STRINGS.si[key] || '';
+    }
+
+    function showToast(msg, type) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const div = document.createElement('div');
+        div.className = 'toast-msg ' + (type === 'error' ? 'toast-err' : 'toast-ok');
+        div.textContent = msg;
+        stack.appendChild(div);
+        setTimeout(() => {
+            div.style.opacity = '0';
+            setTimeout(() => { if (div.parentNode) div.remove(); }, 280);
+        }, 4000);
+    }
+
+    function getSettings() { return Object.assign({}, cachedSettings); }
+    function isTelegramVideoPost(item) { return Boolean(item && item.isTelegramVideo); }
+
+    function normalizeGoogleDriveThumb(url) {
+        const u = (url || '').trim();
+        if (!u) return '';
+        const m1 = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m1 && m1[1]) return 'https://drive.google.com/thumbnail?id=' + m1[1] + '&sz=w1000';
+        const m2 = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (u.includes('drive.google.com') && m2 && m2[1]) return 'https://drive.google.com/thumbnail?id=' + m2[1] + '&sz=w1000';
+        return u;
+    }
+
+    function getPostParts(item) {
+        const mainThumb = normalizeGoogleDriveThumb(item.image || '') || 'https://placehold.co/800x450/141a28/818cf8?text=RED+-X';
+        if (Array.isArray(item.parts) && item.parts.length > 0) {
+            return item.parts.map((p, i) => ({
+                label: p.label || ('Part ' + (i + 1)),
+                url: (p.url || item.telegramUrl || item.targetUrl || '#').trim(),
+                image: mainThumb
+            }));
+        }
+        const fallbackUrl = (item.telegramUrl || item.targetUrl || '#').trim();
+        return [{ label: 'Part 1', url: fallbackUrl, image: mainThumb }];
+    }
+
+    function getRequiredAdsCount(item) {
+        if (!item) return 2;
+        if (typeof item.requiredAds === 'number' && [0, 1, 2].includes(item.requiredAds)) return item.requiredAds;
+        const a1 = (item.ad1Url || '').trim();
+        const a2 = (item.ad2Url || '').trim();
+        if (a1 && a2) return 2;
+        if (a1 || a2) return 1;
+        return isTelegramVideoPost(item) ? 2 : 0;
+    }
+
+    function getNormalizedSlides(item) {
+        if (Array.isArray(item.slides) && item.slides.length > 0) {
+            return item.slides.map(s => ({
+                image: normalizeGoogleDriveThumb(s.image || item.image || ''),
+                targetUrl: s.targetUrl || item.targetUrl || item.telegramUrl || '#',
+                ad1Url: s.ad1Url || item.ad1Url || '',
+                ad2Url: s.ad2Url || item.ad2Url || ''
+            }));
+        }
+        return [{ image: normalizeGoogleDriveThumb(item.image || ''), targetUrl: item.telegramUrl || item.targetUrl || '#', ad1Url: item.ad1Url || '', ad2Url: item.ad2Url || '' }];
+    }
+
+    function isPhotoPost(item) {
+        if (!item || isTelegramVideoPost(item)) return false;
+        const slides = getNormalizedSlides(item);
+        const hasAds = Boolean((item.ad1Url || '').trim() || (item.ad2Url || '').trim() || slides.some(s => (s.ad1Url || '').trim() || (s.ad2Url || '').trim()));
+        if (hasAds) return false;
+        if (typeof item.isPhoto === 'boolean') return item.isPhoto;
+        return item.category === PHOTO_CATEGORY;
+    }
+
+    function buildDirectItemUrl(itemId, partIdx) {
+        const base = window.location.href.split('#')[0].split('?')[0];
+        let url = base + '?post=' + encodeURIComponent(itemId);
+        if (typeof partIdx === 'number' && partIdx >= 0) {
+            url += '&part=' + encodeURIComponent(String(partIdx + 1));
+        }
+        return url;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+        navigator.clipboard?.writeText(text).then(() => {
+            if (successMsg) showToast(successMsg);
+        }).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); if (successMsg) showToast(successMsg); } catch (e) {}
+            document.body.removeChild(ta);
+        });
+    }
+
+    // ==========================================
+    // SUPABASE STORAGE THUMBNAIL UPLOAD (OPTIONAL)
+    // ==========================================
+    async function uploadImageToSupabase(file, folder) {
+        const s = getSettings();
+        const baseUrl = (s.supabaseUrl || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+        const anonKey = (s.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY).trim();
+        const bucket = (s.supabaseBucket || DEFAULT_SUPABASE_BUCKET).trim() || 'Redx';
+        const ext = (file.name && file.name.includes('.')) ? file.name.split('.').pop().toLowerCase() : 'jpg';
+        const safeName = (folder || 'thumbs') + '/' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+        const uploadUrl = baseUrl + '/storage/v1/object/' + encodeURIComponent(bucket) + '/' + safeName.split('/').map(encodeURIComponent).join('/');
+        const resp = await fetch(uploadUrl, {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + anonKey, 'apikey': anonKey, 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'true' },
+            body: file
+        });
+        if (!resp.ok) throw new Error('Supabase upload failed (' + resp.status + ')');
+        return baseUrl + '/storage/v1/object/public/' + encodeURIComponent(bucket) + '/' + safeName.split('/').map(encodeURIComponent).join('/');
+    }
+
+    // ==========================================
+    // INDEXEDDB & JSONBIN SYNC
+    // ==========================================
+    let dbPromise = null;
+    function getDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (ev) => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains(STORE_POSTS)) db.createObjectStore(STORE_POSTS, { keyPath: 'id' });
+                if (!db.objectStoreNames.contains(STORE_KV)) db.createObjectStore(STORE_KV, { keyPath: 'key' });
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+    }
+
+    async function loadSettingsFromDB() {
+        try {
+            const lsRaw = localStorage.getItem(SETTINGS_KEY);
+            if (lsRaw) cachedSettings = Object.assign({}, cachedSettings, JSON.parse(lsRaw));
+        } catch (e) {}
+        cachedSettings.countdownSeconds = Math.max(3, Math.min(60, parseInt(cachedSettings.countdownSeconds, 10) || 10));
+        return cachedSettings;
+    }
+
+    async function saveSettingsToDB(newObj) {
+        cachedSettings = Object.assign({}, cachedSettings, newObj);
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(cachedSettings)); } catch (e) {}
+    }
+
+    function rebuildCategoryArrays(publicList) {
+        const cleaned = [];
+        DEFAULT_PUBLIC_CATEGORIES.forEach(c => { if (!cleaned.includes(c)) cleaned.push(c); });
+        if (Array.isArray(publicList)) {
+            publicList.forEach(c => {
+                const trimmed = String(c || '').trim();
+                if (trimmed && trimmed !== 'All' && trimmed !== EXPOSE_CATEGORY && !cleaned.includes(trimmed)) cleaned.push(trimmed);
+            });
+        }
+        PUBLIC_CATEGORIES = cleaned;
+        CATEGORIES = ['All', ...PUBLIC_CATEGORIES, EXPOSE_CATEGORY];
+    }
+
+    async function loadCategoriesFromDB() {
+        let savedList = null;
+        try {
+            const lsRaw = localStorage.getItem(CATEGORIES_KEY);
+            if (lsRaw) savedList = JSON.parse(lsRaw);
+        } catch (e) {}
+        rebuildCategoryArrays(savedList || DEFAULT_PUBLIC_CATEGORIES);
+        syncAllCategoryDropdowns();
+        renderDrawerNav();
+    }
+
+    async function saveCategoriesToDB(skipCloudSync) {
+        try { localStorage.setItem(CATEGORIES_KEY, JSON.stringify(PUBLIC_CATEGORIES)); } catch (e) {}
+        syncAllCategoryDropdowns();
+        renderDrawerNav();
+        renderAdminCategoriesManager();
+        if (!skipCloudSync) await syncVaultToJsonBin(cachedPosts);
+    }
+
+    function syncAllCategoryDropdowns() {
+        const tgSel = document.getElementById('tgCategorySelect');
+        const photoSel = document.getElementById('photoCategorySelect');
+        const editSel = document.getElementById('editPostCategorySelect');
+        if (tgSel) {
+            tgSel.innerHTML = '';
+            PUBLIC_CATEGORIES.filter(c => c !== PHOTO_CATEGORY).forEach(cat => {
+                const opt = document.createElement('option'); opt.value = cat;
+                opt.textContent = cat === VIDEOS_CATEGORY ? cat : (cat + ' (+ Videos)');
+                tgSel.appendChild(opt);
+            });
+        }
+        if (photoSel) {
+            photoSel.innerHTML = '';
+            PUBLIC_CATEGORIES.filter(c => c !== VIDEOS_CATEGORY).forEach(cat => {
+                const opt = document.createElement('option'); opt.value = cat;
+                opt.textContent = cat === PHOTO_CATEGORY ? cat : (cat + ' (+ ෆොටෝස්)');
+                photoSel.appendChild(opt);
+            });
+        }
+        if (editSel) {
+            editSel.innerHTML = '';
+            PUBLIC_CATEGORIES.forEach(cat => {
+                const opt = document.createElement('option'); opt.value = cat; opt.textContent = cat;
+                editSel.appendChild(opt);
+            });
+        }
+    }
+
+    async function syncVaultToJsonBin(postsArray) {
+        const s = getSettings();
+        const binId = (s.jsonBinId || DEFAULT_JSONBIN_ID || '').trim();
+        const masterKey = (s.jsonBinMasterKey || DEFAULT_JSONBIN_MASTER_KEY || '').trim();
+        if (!binId || !masterKey) return { ok: false, skipped: true };
+        try {
+            const payload = {
+                posts: Array.isArray(postsArray) ? postsArray : cachedPosts,
+                categories: PUBLIC_CATEGORIES,
+                settings: {
+                    ad1Url: s.ad1Url || '', ad2Url: s.ad2Url || '',
+                    countdownSeconds: s.countdownSeconds || 10, pin: s.pin || '1814',
+                    telegramBotToken: s.telegramBotToken || '', telegramChatId: s.telegramChatId || ''
+                },
+                updatedAt: Date.now()
+            };
+            const resp = await fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(binId), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'X-Master-Key': masterKey },
+                body: JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return { ok: true };
+        } catch (err) { return { ok: false, error: err.message }; }
+    }
+
+    async function loadVaultFromDB() {
+        const s = getSettings();
+        const binId = (s.jsonBinId || DEFAULT_JSONBIN_ID || '').trim();
+        const masterKey = (s.jsonBinMasterKey || DEFAULT_JSONBIN_MASTER_KEY || '').trim();
+        let postsList = [];
+        if (binId) {
+            try {
+                const headers = {};
+                if (masterKey) headers['X-Master-Key'] = masterKey;
+                const res = await fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(binId) + '/latest', { headers, cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    const rec = (data && data.record !== undefined) ? data.record : data;
+                    if (Array.isArray(rec)) postsList = rec.slice();
+                    else if (rec && typeof rec === 'object') {
+                        if (Array.isArray(rec.posts)) postsList = rec.posts.slice();
+                        if (Array.isArray(rec.categories) && rec.categories.length > 0) {
+                            rebuildCategoryArrays(rec.categories);
+                            await saveCategoriesToDB(true);
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+        if (postsList.length === 0) {
+            try {
+                const db = await getDB();
+                postsList = await new Promise((resolve) => {
+                    const tx = db.transaction(STORE_POSTS, 'readonly');
+                    const req = tx.objectStore(STORE_POSTS).getAll();
+                    req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+                    req.onerror = () => resolve([]);
+                });
+            } catch (e) {}
+        }
+        postsList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        cachedPosts = postsList;
+        return postsList;
+    }
+
+    async function dbPutPost(record) {
+        try {
+            const db = await getDB();
+            await new Promise((resolve) => {
+                const tx = db.transaction(STORE_POSTS, 'readwrite');
+                tx.objectStore(STORE_POSTS).put(record);
+                tx.oncomplete = () => resolve(); tx.onerror = () => resolve();
+            });
+        } catch (e) {}
+    }
+
+    async function dbDeletePost(id) {
+        try {
+            const db = await getDB();
+            await new Promise((resolve) => {
+                const tx = db.transaction(STORE_POSTS, 'readwrite');
+                tx.objectStore(STORE_POSTS).delete(id);
+                tx.oncomplete = () => resolve(); tx.onerror = () => resolve();
+            });
+        } catch (e) {}
+    }
+
+    // ==========================================
+    // DRAWER & CATEGORY NAVIGATION
+    // ==========================================
+    function openDrawer() {
+        renderDrawerNav();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('sideDrawer').classList.add('open');
+    }
+    function closeDrawer() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('sideDrawer').classList.remove('open');
+    }
+    function renderDrawerNav() {
+        const nav = document.getElementById('drawerNavList');
+        if (!nav) return;
+        nav.innerHTML = '';
+        CATEGORIES.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'drawer-item-btn' + (activeCategory === cat ? ' active' : '');
+            btn.textContent = cat;
+            btn.addEventListener('click', () => selectCategory(cat));
+            nav.appendChild(btn);
+        });
+    }
+    function selectCategory(cat) {
+        activeCategory = cat;
+        document.getElementById('activeCatLabel').textContent = cat;
+        closeDrawer();
+        const exposeSec = document.getElementById('exposeSection');
+        const publicGrid = document.getElementById('publicGalleryGrid');
+        const emptyState = document.getElementById('galleryEmptyState');
+        const banner = document.getElementById('homeInfoBanner');
+        const exposeBanner = document.getElementById('homeExposeBanner');
+        if (cat === EXPOSE_CATEGORY) {
+            exposeSec.classList.remove('hidden'); publicGrid.classList.add('hidden'); emptyState.classList.add('hidden');
+            banner.classList.add('hidden'); exposeBanner.classList.add('hidden');
+        } else {
+            exposeSec.classList.add('hidden'); publicGrid.classList.remove('hidden');
+            banner.classList.remove('hidden'); exposeBanner.classList.remove('hidden');
+            renderPublicGallery();
+        }
+    }
+
+    // ==========================================
+    // COMPACT PARTS STRIP BUILDER (WITH PER-PART COPY)
+    // ==========================================
+    function buildPartsStripElement(item, activeIdx, onSelectPart, includeCopy) {
+        const parts = getPostParts(item);
+        const strip = document.createElement('div');
+        strip.className = 'parts-strip';
+        if (parts.length <= 1 && !isTelegramVideoPost(item)) return strip;
+
+        parts.forEach((part, idx) => {
+            const group = document.createElement('div');
+            group.className = 'part-chip-group' + (idx === activeIdx ? ' active' : '');
+
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'part-chip';
+            const thumb = document.createElement('img');
+            thumb.className = 'part-chip-thumb';
+            thumb.src = part.image;
+            thumb.alt = part.label;
+            thumb.onerror = function () { this.style.display = 'none'; };
+            const txt = document.createElement('span');
+            txt.textContent = part.label;
+            chip.append(thumb, txt);
+            chip.addEventListener('click', (e) => {
+                e.stopPropagation();
+                onSelectPart(idx, part);
+            });
+            group.appendChild(chip);
+
+            if (includeCopy) {
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'part-copy-btn';
+                copyBtn.title = 'Copy ' + part.label + ' Link';
+                copyBtn.textContent = '🔗';
+                copyBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyTextToClipboard(buildDirectItemUrl(item.id, idx), part.label + ' link copied!');
+                });
+                group.appendChild(copyBtn);
+            }
+
+            strip.appendChild(group);
+        });
+        return strip;
+    }
+
+    // ==========================================
+    // FOCUS POST VIEW (?post=<id>&part=<idx>)
+    // ==========================================
+    function renderFocusPostBanner() {
+        const banner = document.getElementById('focusPostBanner');
+        if (!focusedPostId) { banner.classList.add('hidden'); return; }
+        const item = cachedPosts.find(p => p.id === focusedPostId);
+        if (!item) { banner.classList.add('hidden'); return; }
+
+        const parts = getPostParts(item);
+        if (selectedPartIndex >= parts.length) selectedPartIndex = 0;
+        const activePart = parts[selectedPartIndex] || parts[0];
+
+        banner.classList.remove('hidden');
+        document.getElementById('focusThumbImg').src = activePart.image;
+        document.getElementById('focusCatBadge').textContent = item.category || VIDEOS_CATEGORY;
+        document.getElementById('focusTitle').textContent = item.title || 'RED -X';
+
+        const reqAds = getRequiredAdsCount(item);
+        document.getElementById('focusDesc').textContent = isTelegramVideoPost(item)
+            ? (reqAds === 0 ? 'Free Telegram Bot Video Link' : ('Watch ' + reqAds + ' Ad(s) to open Telegram Bot'))
+            : 'Photo Collection';
+
+        const partsStrip = document.getElementById('focusPartsStrip');
+        partsStrip.innerHTML = '';
+        const linkBox = document.getElementById('focusPartLinkBox');
+        const linkInput = document.getElementById('focusPartLinkInput');
+
+        if (parts.length > 1) {
+            partsStrip.classList.remove('hidden');
+            parts.forEach((part, idx) => {
+                const group = document.createElement('div');
+                group.className = 'part-chip-group' + (idx === selectedPartIndex ? ' active' : '');
+
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'part-chip';
+                const img = document.createElement('img');
+                img.className = 'part-chip-thumb';
+                img.src = part.image;
+                img.alt = part.label;
+                img.onerror = function () { this.style.display = 'none'; };
+                const span = document.createElement('span');
+                span.textContent = part.label;
+                chip.append(img, span);
+                chip.addEventListener('click', () => {
+                    selectedPartIndex = idx;
+                    renderFocusPostBanner();
+                });
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'part-copy-btn';
+                copyBtn.textContent = '🔗';
+                copyBtn.title = 'Copy ' + part.label + ' Link';
+                copyBtn.addEventListener('click', () => {
+                    copyTextToClipboard(buildDirectItemUrl(item.id, idx), part.label + ' link copied!');
+                });
+
+                group.append(chip, copyBtn);
+                partsStrip.appendChild(group);
+            });
+
+            linkBox.classList.remove('hidden');
+            linkInput.value = buildDirectItemUrl(item.id, selectedPartIndex);
+        } else {
+            partsStrip.classList.add('hidden');
+            linkBox.classList.add('hidden');
+        }
+
+        const actionBtn = document.getElementById('focusActionBtn');
+        const partSuffix = parts.length > 1 ? (' (' + activePart.label + ')') : '';
+        actionBtn.textContent = isTelegramVideoPost(item)
+            ? (reqAds === 0 ? (t('openBotBtn') + partSuffix) : ('Unlock (' + reqAds + ' Ads) → ' + activePart.label))
+            : t('openLinkBtn');
+        actionBtn.onclick = () => openItemAction(item, selectedPartIndex);
+        document.getElementById('focusThumbBox').onclick = () => openItemAction(item, selectedPartIndex);
+        document.getElementById('focusCopyLinkBtn').onclick = () => copyTextToClipboard(buildDirectItemUrl(item.id), 'Post link copied!');
+    }
+
+    // ==========================================
+    // RENDER GALLERY (THUMBNAILS ONLY)
+    // ==========================================
+    function renderPublicGallery() {
+        if (activeCategory === EXPOSE_CATEGORY) return;
+        renderFocusPostBanner();
+
+        const grid = document.getElementById('publicGalleryGrid');
+        const empty = document.getElementById('galleryEmptyState');
+        const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+        const items = cachedPosts.filter(item => {
+            const cat = item.category || VIDEOS_CATEGORY;
+            if (!PUBLIC_CATEGORIES.includes(cat)) return false;
+            const isPhoto = isPhotoPost(item);
+            let catMatch = false;
+            if (activeCategory === 'All') catMatch = true;
+            else if (activeCategory === PHOTO_CATEGORY) catMatch = isPhoto;
+            else if (activeCategory === VIDEOS_CATEGORY) catMatch = !isPhoto;
+            else catMatch = cat === activeCategory;
+            const searchMatch = !query || (item.title || '').toLowerCase().includes(query) || cat.toLowerCase().includes(query);
+            return catMatch && searchMatch;
+        });
+
+        grid.innerHTML = '';
+        if (items.length === 0) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        items.forEach(item => {
+            if (isTelegramVideoPost(item)) grid.appendChild(buildTelegramVideoCard(item));
+            else grid.appendChild(buildStandardPhotoCard(item));
+        });
+    }
+
+    function buildTelegramVideoCard(item) {
+        const reqAds = getRequiredAdsCount(item);
+        const parts = getPostParts(item);
+        let cardPartIdx = 0;
+
+        const card = document.createElement('article');
+        card.className = 'media-card';
+
+        const viewport = document.createElement('div');
+        viewport.className = 'card-viewport';
+        viewport.addEventListener('click', () => openAdUnlockModal(item, cardPartIdx));
+
+        const img = document.createElement('img');
+        img.className = 'card-thumb-img';
+        img.src = parts[0].image;
+        img.alt = item.title || 'RED -X';
+        img.loading = 'lazy';
+        img.onerror = function () { this.src = 'https://placehold.co/800x450/141a28/818cf8?text=RED+-X'; };
+        viewport.appendChild(img);
+
+        const grad = document.createElement('div');
+        grad.className = 'card-overlay-grad';
+        viewport.appendChild(grad);
+
+        const catTag = document.createElement('span');
+        catTag.className = 'card-cat-tag';
+        catTag.textContent = item.category || VIDEOS_CATEGORY;
+        viewport.appendChild(catTag);
+
+        const badge = document.createElement('span');
+        badge.className = 'tg-badge-pill';
+        badge.textContent = parts.length > 1
+            ? ('✈️ ' + parts.length + ' Parts • ' + reqAds + ' Ads')
+            : (reqAds === 0 ? '✈️ Telegram • Free' : ('✈️ Telegram • ' + reqAds + ' Ads'));
+        viewport.appendChild(badge);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'card-link-btn';
+        copyBtn.title = 'Copy Share Link';
+        copyBtn.innerHTML = '🔗';
+        copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyTextToClipboard(buildDirectItemUrl(item.id), 'Share Link copied!');
+        });
+        viewport.appendChild(copyBtn);
+        card.appendChild(viewport);
+
+        const body = document.createElement('div');
+        body.className = 'card-content';
+        body.addEventListener('click', () => openAdUnlockModal(item, cardPartIdx));
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'card-heading';
+        titleEl.textContent = item.title;
+        body.appendChild(titleEl);
+
+        if (parts.length > 1) {
+            const strip = buildPartsStripElement(item, cardPartIdx, (idx) => {
+                cardPartIdx = idx;
+                strip.querySelectorAll('.part-chip-group').forEach((g, i) => g.classList.toggle('active', i === idx));
+                openAdUnlockModal(item, idx);
+            }, true);
+            strip.style.marginTop = '10px';
+            strip.style.marginBottom = '2px';
+            body.appendChild(strip);
+        }
+
+        const bottom = document.createElement('div');
+        bottom.className = 'card-bottom';
+        const status = document.createElement('span');
+        status.style.cssText = 'font-size:11px; font-weight:700; color:var(--sky);';
+        status.textContent = reqAds === 0 ? 'Direct Bot' : (reqAds + ' Ads Gate');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = reqAds === 0 ? 'btn btn-emerald' : 'btn btn-indigo';
+        btn.style.padding = '6px 12px';
+        btn.textContent = reqAds === 0 ? t('openBotBtn') : ('Unlock (' + reqAds + ' Ads)');
+        btn.addEventListener('click', (e) => { e.stopPropagation(); openAdUnlockModal(item, cardPartIdx); });
+
+        bottom.appendChild(status);
+        bottom.appendChild(btn);
+        body.appendChild(bottom);
+        card.appendChild(body);
+        return card;
+    }
+
+    function buildStandardPhotoCard(item) {
+        const slides = getNormalizedSlides(item);
+        const isMulti = slides.length > 1;
+        const card = document.createElement('article');
+        card.className = 'media-card';
+
+        const viewport = document.createElement('div');
+        viewport.className = 'card-viewport';
+
+        const track = document.createElement('div');
+        track.className = 'swipe-track';
+        slides.forEach((slide, idx) => {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'swipe-slide';
+            slideDiv.addEventListener('click', () => openItemAction(item, idx));
+            const img = document.createElement('img');
+            img.src = slide.image;
+            img.alt = item.title || 'RED -X';
+            img.loading = 'lazy';
+            slideDiv.appendChild(img);
+            track.appendChild(slideDiv);
+        });
+        viewport.appendChild(track);
+
+        const grad = document.createElement('div');
+        grad.className = 'card-overlay-grad';
+        viewport.appendChild(grad);
+
+        if (isMulti) {
+            const counter = document.createElement('span');
+            counter.className = 'slide-counter-badge';
+            counter.textContent = '1 / ' + slides.length;
+            viewport.appendChild(counter);
+            track.addEventListener('scroll', () => {
+                const w = track.clientWidth || 1;
+                counter.textContent = Math.min(slides.length, Math.max(1, Math.round(track.scrollLeft / w) + 1)) + ' / ' + slides.length;
+            }, { passive: true });
+        }
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'card-link-btn';
+        copyBtn.innerHTML = '🔗';
+        copyBtn.addEventListener('click', (e) => { e.stopPropagation(); copyTextToClipboard(buildDirectItemUrl(item.id), 'Share Link copied!'); });
+        viewport.appendChild(copyBtn);
+        card.appendChild(viewport);
+
+        const body = document.createElement('div');
+        body.className = 'card-content';
+        body.addEventListener('click', () => openItemAction(item, 0));
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'card-heading';
+        titleEl.textContent = item.title;
+        body.appendChild(titleEl);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'card-bottom';
+        const status = document.createElement('span');
+        status.style.cssText = 'font-size:11px; font-weight:700; color:var(--emerald);';
+        status.textContent = t('freeViewText');
+        const link = document.createElement('a');
+        link.href = slides[0].targetUrl || '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'btn btn-indigo';
+        link.style.padding = '6px 12px';
+        link.textContent = t('openLinkBtn');
+        link.addEventListener('click', (e) => e.stopPropagation());
+        bottom.appendChild(status);
+        bottom.appendChild(link);
+        body.appendChild(bottom);
+        card.appendChild(body);
+        return card;
+    }
+
+    function openItemAction(item, partIdx) {
+        if (!item) return;
+        if (isTelegramVideoPost(item)) {
+            const parts = getPostParts(item);
+            const part = parts[partIdx || 0] || parts[0];
+            if (getRequiredAdsCount(item) === 0) window.open(part.url || '#', '_blank', 'noopener,noreferrer');
+            else openAdUnlockModal(item, partIdx || 0);
+            return;
+        }
+        if (isPhotoPost(item)) openPhotoLightbox(item, partIdx || 0);
+        else openAdUnlockModal(item, partIdx || 0);
+    }
+
+    // ==========================================
+    // LIGHTBOX & 2-AD UNLOCK -> TELEGRAM BOT
+    // ==========================================
+    function openPhotoLightbox(item, idx) {
+        currentLightboxItem = item;
+        const slides = getNormalizedSlides(item);
+        const s = slides[idx || 0] || slides[0];
+        document.getElementById('lightboxTitle').textContent = item.title || '';
+        document.getElementById('lightboxImg').src = s.image || '';
+        document.getElementById('lightboxLinkBtn').href = s.targetUrl || '#';
+        document.getElementById('lightboxCounter').textContent = slides.length > 1 ? (((idx || 0) + 1) + ' / ' + slides.length) : '';
+        document.getElementById('lightboxModal').classList.add('open');
+    }
+    function closePhotoLightbox() { document.getElementById('lightboxModal').classList.remove('open'); currentLightboxItem = null; }
+
+    function openAdUnlockModal(item, partIdx) {
+        clearInterval(countdownInterval);
+        ad1Completed = false;
+        ad2Completed = false;
+
+        const parts = getPostParts(item);
+        const idx = Math.min(parts.length - 1, Math.max(0, partIdx || 0));
+        const activePart = parts[idx] || parts[0];
+        const reqAds = getRequiredAdsCount(item);
+        const botUrl = (activePart.url || item.telegramUrl || item.targetUrl || '#').trim();
+
+        if (reqAds === 0) {
+            window.open(botUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        const settings = getSettings();
+        currentUnlockData = {
+            postItem: item,
+            partIndex: idx,
+            requiredAds: reqAds,
+            targetUrl: botUrl,
+            ad1Url: (item.ad1Url || settings.ad1Url || 'https://example.com/ad1').trim(),
+            ad2Url: (item.ad2Url || settings.ad2Url || 'https://example.com/ad2').trim()
+        };
+
+        document.getElementById('unlockThumbImg').src = activePart.image;
+        document.getElementById('unlockTitle').textContent = (item.title || '') + (parts.length > 1 ? (' — ' + activePart.label) : '');
+        document.getElementById('unlockReqBadge').textContent = reqAds + (reqAds === 1 ? ' Ad Required' : ' Ads Required');
+
+        const strip = document.getElementById('unlockPartsStrip');
+        const linkBox = document.getElementById('unlockPartLinkBox');
+        const linkInput = document.getElementById('unlockPartLinkInput');
+        strip.innerHTML = '';
+
+        if (parts.length > 1) {
+            strip.classList.remove('hidden');
+            parts.forEach((p, i) => {
+                const group = document.createElement('div');
+                group.className = 'part-chip-group' + (i === idx ? ' active' : '');
+                const chip = document.createElement('button');
+                chip.type = 'button'; chip.className = 'part-chip'; chip.textContent = p.label;
+                chip.addEventListener('click', () => openAdUnlockModal(item, i));
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button'; copyBtn.className = 'part-copy-btn'; copyBtn.textContent = '🔗';
+                copyBtn.addEventListener('click', () => copyTextToClipboard(buildDirectItemUrl(item.id, i), p.label + ' link copied!'));
+                group.append(chip, copyBtn);
+                strip.appendChild(group);
+            });
+            linkBox.classList.remove('hidden');
+            linkInput.value = buildDirectItemUrl(item.id, idx);
+            document.getElementById('unlockCopyPartLinkBtn').onclick = () => copyTextToClipboard(linkInput.value, activePart.label + ' link copied!');
+        } else {
+            strip.classList.add('hidden');
+            linkBox.classList.add('hidden');
+        }
+
+        const step2Card = document.getElementById('step2Card');
+        if (reqAds === 1) step2Card.classList.add('hidden');
+        else step2Card.classList.remove('hidden');
+
+        const btn1 = document.getElementById('watchAd1Btn');
+        btn1.disabled = false; btn1.className = 'btn btn-indigo'; btn1.textContent = 'Watch Ad 1';
+        document.getElementById('step1Msg').textContent = 'ක්ලික් කර තත්පර ' + settings.countdownSeconds + 'ක් රැඳී සිටින්න';
+
+        const btn2 = document.getElementById('watchAd2Btn');
+        btn2.disabled = true; btn2.className = 'btn btn-locked'; btn2.textContent = 'Locked';
+
+        const finalBtn = document.getElementById('finalUnlockBtn');
+        finalBtn.disabled = true; finalBtn.className = 'btn btn-locked btn-block';
+        finalBtn.innerHTML = '<span>Open ' + activePart.label + ' (Locked)</span>';
+
+        document.getElementById('unlockModal').classList.add('open');
+    }
+
+    function closeAdUnlockModal() {
+        clearInterval(countdownInterval);
+        document.getElementById('unlockModal').classList.remove('open');
+        currentUnlockData = null;
+    }
+
+    function triggerAdStep(stepNum) {
+        if (!currentUnlockData) return;
+        const settings = getSettings();
+        let remaining = settings.countdownSeconds || 10;
+
+        if (stepNum === 1 && !ad1Completed) {
+            window.open(currentUnlockData.ad1Url, '_blank', 'noopener,noreferrer');
+            const btn1 = document.getElementById('watchAd1Btn');
+            btn1.disabled = true; btn1.className = 'btn btn-locked'; btn1.textContent = remaining + 's...';
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                remaining--;
+                if (remaining > 0) btn1.textContent = remaining + 's...';
+                else {
+                    clearInterval(countdownInterval);
+                    ad1Completed = true;
+                    btn1.className = 'btn btn-emerald'; btn1.textContent = '✓ Done';
+                    if (currentUnlockData.requiredAds === 1) {
+                        const f = document.getElementById('finalUnlockBtn');
+                        f.disabled = false; f.className = 'btn btn-sky btn-block'; f.innerHTML = '<span>✈️ Open Telegram Bot Now ↗</span>';
+                    } else {
+                        const btn2 = document.getElementById('watchAd2Btn');
+                        btn2.disabled = false; btn2.className = 'btn btn-indigo'; btn2.textContent = 'Watch Ad 2';
+                        document.getElementById('step2Card').style.opacity = '1';
+                    }
+                }
+            }, 1000);
+        } else if (stepNum === 2 && ad1Completed && !ad2Completed) {
+            window.open(currentUnlockData.ad2Url, '_blank', 'noopener,noreferrer');
+            const btn2 = document.getElementById('watchAd2Btn');
+            btn2.disabled = true; btn2.className = 'btn btn-locked'; btn2.textContent = remaining + 's...';
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                remaining--;
+                if (remaining > 0) btn2.textContent = remaining + 's...';
+                else {
+                    clearInterval(countdownInterval);
+                    ad2Completed = true;
+                    btn2.className = 'btn btn-emerald'; btn2.textContent = '✓ Done';
+                    const f = document.getElementById('finalUnlockBtn');
+                    f.disabled = false; f.className = 'btn btn-sky btn-block'; f.innerHTML = '<span>✈️ Open Telegram Bot Now ↗</span>';
+                }
+            }, 1000);
+        }
+    }
+
+    // ==========================================
+    // EXPOSE TELEGRAM UPLOAD
+    // ==========================================
+    function handleExposeFileSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 50 * 1024 * 1024) { showToast('Max 50MB', 'error'); return; }
+        selectedExposeFile = file;
+        document.getElementById('exposeSelectedFileName').textContent = file.name;
+        document.getElementById('exposeSelectedFileSize').textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        document.getElementById('exposeSelectedPreviewBox').classList.remove('hidden');
+    }
+    function clearSelectedExposeFile() {
+        selectedExposeFile = null;
+        document.getElementById('exposeMediaFileInput').value = '';
+        document.getElementById('exposeSelectedPreviewBox').classList.add('hidden');
+    }
+    async function handleExposeMediaSubmit() {
+        const desc = (document.getElementById('exposeDescInput').value || '').trim();
+        const s = getSettings();
+        if (!selectedExposeFile || !desc) { showToast('File & description required', 'error'); return; }
+        if (!s.telegramBotToken || !s.telegramChatId) { showToast('Set Telegram Bot Token & Chat ID in Admin Tab 5', 'error'); return; }
+        const isVideo = (selectedExposeFile.type || '').startsWith('video/');
+        const method = isVideo ? 'sendVideo' : ((selectedExposeFile.type || '').startsWith('image/') ? 'sendPhoto' : 'sendDocument');
+        const field = isVideo ? 'video' : ((selectedExposeFile.type || '').startsWith('image/') ? 'photo' : 'document');
+        const fd = new FormData();
+        fd.append('chat_id', s.telegramChatId);
+        fd.append(field, selectedExposeFile, selectedExposeFile.name);
+        fd.append('caption', '📤 RED -X Expose\n\n' + desc.slice(0, 900));
+        const progWrap = document.getElementById('tgUploadProgressWrap');
+        const progFill = document.getElementById('tgProgressBarFill');
+        const progPct = document.getElementById('tgUploadPercentText');
+        progWrap.classList.remove('hidden');
+        await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'https://api.telegram.org/bot' + encodeURIComponent(s.telegramBotToken) + '/' + method, true);
+            xhr.upload.onprogress = (ev) => {
+                if (ev.lengthComputable) {
+                    const p = Math.round((ev.loaded / ev.total) * 100);
+                    progFill.style.width = p + '%'; progPct.textContent = p + '%';
+                }
+            };
+            xhr.onload = () => {
+                try { const r = JSON.parse(xhr.responseText || '{}'); if (r.ok) resolve(r); else reject(new Error(r.description || 'Telegram error')); } catch (err) { reject(err); }
+            };
+            xhr.onerror = () => reject(new Error('Network error'));
+            xhr.send(fd);
+        }).then(() => { clearSelectedExposeFile(); document.getElementById('exposeDescInput').value = ''; showToast('Sent to Telegram Bot!'); }).catch(err => showToast(err.message, 'error'));
+        progWrap.classList.add('hidden');
+    }
+
+    // ==========================================
+    // ADMIN PANEL + MULTI-PART BUILDERS
+    // ==========================================
+    function addExtraPartRow(containerId, defaultLabel, defaultUrl) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const idx = container.children.length + 2;
+        const row = document.createElement('div');
+        row.className = 'part-row-card';
+        const inputs = document.createElement('div');
+        inputs.style.cssText = 'display:flex; flex-direction:column; gap:6px;';
+        const lbl = document.createElement('input');
+        lbl.type = 'text'; lbl.className = 'input-field part-label-input'; lbl.style.padding = '7px 10px'; lbl.style.fontSize = '12px';
+        lbl.value = defaultLabel || ('Part ' + idx);
+        const url = document.createElement('input');
+        url.type = 'url'; url.className = 'input-field part-url-input'; url.style.padding = '7px 10px'; url.style.fontSize = '12px';
+        url.placeholder = 'https://t.me/your_bot?start=part' + idx;
+        url.value = defaultUrl || '';
+        inputs.append(lbl, url);
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'btn btn-danger'; rm.style.padding = '6px 10px'; rm.textContent = '✕';
+        rm.onclick = () => row.remove();
+        row.append(inputs, rm);
+        container.appendChild(row);
+    }
+
+    function openPinModal() { document.getElementById('pinInput').value = ''; document.getElementById('pinModal').classList.add('open'); }
+    function closePinModal() { document.getElementById('pinModal').classList.remove('open'); }
+    async function verifyAdminPin() {
+        if ((document.getElementById('pinInput').value || '').trim() === getSettings().pin) { closePinModal(); await openAdminDashboard(); }
+        else showToast('Invalid PIN!', 'error');
+    }
+
+    async function openAdminDashboard() {
+        const s = getSettings();
+        document.getElementById('setSupabaseUrlInput').value = s.supabaseUrl || DEFAULT_SUPABASE_URL;
+        document.getElementById('setSupabaseBucketInput').value = s.supabaseBucket || DEFAULT_SUPABASE_BUCKET;
+        document.getElementById('setSupabaseKeyInput').value = s.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY;
+        document.getElementById('setTelegramBotTokenInput').value = s.telegramBotToken || '';
+        document.getElementById('setTelegramChatIdInput').value = s.telegramChatId || '';
+        document.getElementById('setJsonBinIdInput').value = s.jsonBinId || DEFAULT_JSONBIN_ID;
+        document.getElementById('setJsonBinMasterKeyInput').value = s.jsonBinMasterKey || '';
+        document.getElementById('setAd1Input').value = s.ad1Url || '';
+        document.getElementById('setAd2Input').value = s.ad2Url || '';
+        document.getElementById('setCountdownInput').value = s.countdownSeconds || 10;
+        document.getElementById('setPinInput').value = s.pin || '1814';
+        syncAllCategoryDropdowns();
+        renderAdminCategoriesManager();
+        renderAdminPostsManager();
+        switchAdminTab('1');
+        document.getElementById('adminModal').classList.add('open');
+    }
+    function closeAdminDashboard() { document.getElementById('adminModal').classList.remove('open'); }
+    function switchAdminTab(tabId) {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === String(tabId)));
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'adminTab' + tabId));
+    }
+
+    async function handleTgThumbFileSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById('tgThumbUploadStatus');
+        statusEl.textContent = 'Uploading to Supabase Redx...';
+        try {
+            const publicUrl = await uploadImageToSupabase(file, 'thumbnails');
+            document.getElementById('tgThumbUrlInput').value = publicUrl;
+            statusEl.textContent = '✓ Uploaded: ' + file.name;
+            showToast('Thumbnail uploaded!');
+        } catch (err) {
+            statusEl.textContent = 'Upload failed (paste Google Drive/URL below)';
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function publishTelegramVideo() {
+        const part1Url = (document.getElementById('tgVideoLinkInput').value || '').trim();
+        const title = (document.getElementById('tgVideoTitleInput').value || '').trim();
+        const category = document.getElementById('tgCategorySelect').value;
+        const rawThumb = (document.getElementById('tgThumbUrlInput').value || '').trim();
+        const thumbUrl = normalizeGoogleDriveThumb(rawThumb) || 'https://placehold.co/800x450/141a28/818cf8?text=RED+-X+Telegram';
+        const reqAds = parseInt(document.getElementById('tgAdModeSelect').value, 10);
+        const ad1Url = (document.getElementById('tgAd1Input').value || '').trim();
+        const ad2Url = (document.getElementById('tgAd2Input').value || '').trim();
+
+        if (!part1Url || !title) { showToast('Part 1 Telegram Link & Title required', 'error'); return; }
+
+        const parts = [{ label: 'Part 1', url: part1Url }];
+        document.querySelectorAll('#tgExtraPartsContainer .part-row-card').forEach((row, i) => {
+            const lbl = (row.querySelector('.part-label-input')?.value || '').trim() || ('Part ' + (i + 2));
+            const url = (row.querySelector('.part-url-input')?.value || '').trim();
+            if (url) parts.push({ label: lbl, url });
+        });
+
+        const newPost = {
+            id: 'tg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            title, category,
+            isPhoto: false, isTelegramVideo: true,
+            telegramUrl: part1Url, targetUrl: part1Url,
+            parts,
+            requiredAds: isNaN(reqAds) ? 2 : reqAds,
+            image: thumbUrl, ad1Url, ad2Url,
+            slides: [{ image: thumbUrl, targetUrl: part1Url, ad1Url, ad2Url }],
+            createdAt: Date.now()
+        };
+
+        await dbPutPost(newPost);
+        cachedPosts = [newPost, ...cachedPosts.filter(p => p.id !== newPost.id)];
+        const syncRes = await syncVaultToJsonBin(cachedPosts);
+
+        document.getElementById('tgVideoLinkInput').value = '';
+        document.getElementById('tgVideoTitleInput').value = '';
+        document.getElementById('tgThumbUrlInput').value = '';
+        document.getElementById('tgExtraPartsContainer').innerHTML = '';
+        renderAdminPostsManager();
+        renderPublicGallery();
+        showToast(syncRes.ok ? 'Published with ' + parts.length + ' part(s)!' : 'Published locally!');
+    }
+
+    async function handleAdminPhotoFilesSelected(e) {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+            try {
+                const url = await uploadImageToSupabase(file, 'photos');
+                photoBatch.push({ image: url, fileName: file.name, targetUrl: '', ad1Url: '', ad2Url: '' });
+            } catch (err) { showToast(err.message, 'error'); }
+        }
+        e.target.value = '';
+        renderPhotoBatchEditor();
+    }
+    function addUrlToPhotoBatch() {
+        const inp = document.getElementById('photoUrlAddInput');
+        const url = normalizeGoogleDriveThumb((inp.value || '').trim());
+        if (!url) return;
+        photoBatch.push({ image: url, fileName: 'URL Photo', targetUrl: '', ad1Url: '', ad2Url: '' });
+        inp.value = '';
+        renderPhotoBatchEditor();
+    }
+    function renderPhotoBatchEditor() {
+        const box = document.getElementById('photoBatchBox');
+        const container = document.getElementById('photoBatchContainer');
+        document.getElementById('photoBatchLabel').textContent = photoBatch.length + ' photos selected';
+        if (photoBatch.length === 0) { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        container.innerHTML = '';
+        photoBatch.forEach((s, i) => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px; border-radius:8px; background:var(--bg-card);';
+            row.innerHTML = '<span style="font-size:11px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#' + (i+1) + ' ' + s.fileName + '</span>';
+            const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger'; del.style.padding = '3px 8px'; del.textContent = '✕';
+            del.onclick = () => { photoBatch.splice(i, 1); renderPhotoBatchEditor(); };
+            row.appendChild(del); container.appendChild(row);
+        });
+    }
+    async function publishPhotoAlbum() {
+        const category = document.getElementById('photoCategorySelect').value;
+        const title = (document.getElementById('photoTitleInput').value || '').trim();
+        const defaultUrl = (document.getElementById('photoDefaultTargetInput').value || '').trim();
+        const ad1 = (document.getElementById('photoDefaultAd1Input').value || '').trim();
+        const ad2 = (document.getElementById('photoDefaultAd2Input').value || '').trim();
+        if (photoBatch.length === 0 || !title || !defaultUrl) { showToast('Photos, title & URL required', 'error'); return; }
+        const slides = photoBatch.map(s => ({ image: s.image, targetUrl: s.targetUrl || defaultUrl, ad1Url: ad1, ad2Url: ad2 }));
+        const newPost = { id: 'post_' + Date.now(), title, category, isPhoto: !(ad1 || ad2), requiredAds: (ad1 && ad2) ? 2 : ((ad1 || ad2) ? 1 : 0), image: slides[0].image, targetUrl: slides[0].targetUrl, ad1Url: ad1, ad2Url: ad2, slides, createdAt: Date.now() };
+        await dbPutPost(newPost); cachedPosts = [newPost, ...cachedPosts];
+        await syncVaultToJsonBin(cachedPosts);
+        photoBatch = []; renderPhotoBatchEditor(); renderAdminPostsManager(); renderPublicGallery();
+        showToast('Photos published!');
+    }
+
+    function renderAdminCategoriesManager() {
+        const list = document.getElementById('adminCategoriesList');
+        document.getElementById('adminCategoriesCountBadge').textContent = PUBLIC_CATEGORIES.length + ' Categories';
+        list.innerHTML = '';
+        PUBLIC_CATEGORIES.forEach(cat => {
+            const row = document.createElement('div');
+            row.style.cssText = 'padding:10px 14px; border-radius:12px; background:var(--bg-card); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between;';
+            row.innerHTML = '<strong style="font-size:13px; color:#fff;">' + cat + '</strong>';
+            if (!DEFAULT_PUBLIC_CATEGORIES.includes(cat)) {
+                const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger'; del.style.padding = '4px 10px'; del.textContent = 'Delete';
+                del.onclick = async () => { PUBLIC_CATEGORIES = PUBLIC_CATEGORIES.filter(c => c !== cat); rebuildCategoryArrays(PUBLIC_CATEGORIES); await saveCategoriesToDB(); };
+                row.appendChild(del);
+            }
+            list.appendChild(row);
+        });
+    }
+
+    function renderAdminPostsManager() {
+        document.getElementById('adminPostsCountBadge').textContent = cachedPosts.length;
+        const list = document.getElementById('adminPostsList');
+        list.innerHTML = '';
+        cachedPosts.forEach(item => {
+            const parts = isTelegramVideoPost(item) ? getPostParts(item) : [];
+            const row = document.createElement('div');
+            row.style.cssText = 'padding:12px; border-radius:14px; background:var(--bg-surface); border:1px solid var(--border-color); display:flex; flex-direction:column; gap:10px;';
+
+            const top = document.createElement('div');
+            top.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;';
+            top.innerHTML = '<div style="display:flex; align-items:center; gap:10px; min-width:0;"><img src="' + (normalizeGoogleDriveThumb(item.image || '')) + '" style="width:54px; height:38px; border-radius:8px; object-fit:cover;"><div><div style="font-size:13px; font-weight:700; color:#fff;">' + item.title + '</div><div style="font-size:11px; color:var(--text-muted);">' + item.category + ' • ' + (parts.length || 1) + ' Part(s) • ' + getRequiredAdsCount(item) + ' Ads</div></div></div>';
+
+            const actions = document.createElement('div'); actions.style.cssText = 'display:flex; gap:6px;';
+            const editBtn = document.createElement('button'); editBtn.type = 'button'; editBtn.className = 'btn btn-indigo'; editBtn.style.padding = '6px 10px'; editBtn.textContent = 'Edit';
+            editBtn.onclick = () => openEditPostModal(item);
+            const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'btn btn-slate'; copyBtn.style.padding = '6px 10px'; copyBtn.textContent = 'Copy Post Link';
+            copyBtn.onclick = () => copyTextToClipboard(buildDirectItemUrl(item.id), 'Post link copied!');
+            const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn btn-danger'; delBtn.style.padding = '6px 10px'; delBtn.textContent = 'Delete';
+            delBtn.onclick = async () => { await dbDeletePost(item.id); cachedPosts = cachedPosts.filter(p => p.id !== item.id); await syncVaultToJsonBin(cachedPosts); renderAdminPostsManager(); renderPublicGallery(); };
+            actions.append(editBtn, copyBtn, delBtn);
+            top.appendChild(actions);
+            row.appendChild(top);
+
+            if (parts.length > 1) {
+                const strip = document.createElement('div');
+                strip.className = 'parts-strip';
+                strip.style.margin = '0';
+                parts.forEach((p, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button'; btn.className = 'part-chip';
+                    btn.textContent = '🔗 Copy ' + p.label + ' Link';
+                    btn.onclick = () => copyTextToClipboard(buildDirectItemUrl(item.id, idx), p.label + ' link copied!');
+                    strip.appendChild(btn);
+                });
+                row.appendChild(strip);
+            }
+
+            list.appendChild(row);
+        });
+    }
+
+    function renderEditPartsList() {
+        const c = document.getElementById('editPartsContainer');
+        c.innerHTML = '';
+        editPartsDraft.forEach((p, idx) => {
+            const row = document.createElement('div');
+            row.className = 'part-row-card';
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'display:flex; flex-direction:column; gap:6px;';
+            const lbl = document.createElement('input'); lbl.type = 'text'; lbl.className = 'input-field'; lbl.style.padding = '7px 10px'; lbl.value = p.label || ('Part ' + (idx + 1));
+            lbl.oninput = () => { editPartsDraft[idx].label = lbl.value; };
+            const url = document.createElement('input'); url.type = 'url'; url.className = 'input-field'; url.style.padding = '7px 10px'; url.value = p.url || '';
+            url.oninput = () => { editPartsDraft[idx].url = url.value; };
+
+            const shareRow = document.createElement('div');
+            shareRow.className = 'part-link-box';
+            shareRow.style.margin = '0';
+            const shareInp = document.createElement('input');
+            shareInp.type = 'text'; shareInp.className = 'part-link-input'; shareInp.readOnly = true;
+            shareInp.value = editingPostId ? buildDirectItemUrl(editingPostId, idx) : '';
+            const shareBtn = document.createElement('button');
+            shareBtn.type = 'button'; shareBtn.className = 'btn btn-sky'; shareBtn.style.padding = '4px 9px'; shareBtn.style.fontSize = '10px';
+            shareBtn.textContent = 'Copy';
+            shareBtn.onclick = () => copyTextToClipboard(shareInp.value, (p.label || ('Part ' + (idx + 1))) + ' link copied!');
+            shareRow.append(shareInp, shareBtn);
+
+            wrap.append(lbl, url, shareRow);
+            const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-danger'; rm.style.padding = '6px 10px'; rm.textContent = '✕';
+            rm.onclick = () => { editPartsDraft.splice(idx, 1); renderEditPartsList(); };
+            row.append(wrap, rm); c.appendChild(row);
+        });
+    }
+
+    function openEditPostModal(item) {
+        editingPostId = item.id;
+        document.getElementById('editPostTitleInput').value = item.title || '';
+        document.getElementById('editPostCategorySelect').value = item.category || VIDEOS_CATEGORY;
+        const tgFields = document.getElementById('editPostTelegramFields');
+        if (isTelegramVideoPost(item)) {
+            tgFields.classList.remove('hidden');
+            document.getElementById('editPostThumbInput').value = item.image || '';
+            editPartsDraft = getPostParts(item).map(p => ({ label: p.label, url: p.url }));
+            renderEditPartsList();
+            document.getElementById('editPostRequiredAdsSelect').value = String(getRequiredAdsCount(item));
+            document.getElementById('editPostAd1Input').value = item.ad1Url || '';
+            document.getElementById('editPostAd2Input').value = item.ad2Url || '';
+        } else tgFields.classList.add('hidden');
+        document.getElementById('editPostModal').classList.add('open');
+    }
+
+    async function saveEditedPost() {
+        const target = cachedPosts.find(p => p.id === editingPostId);
+        if (!target) return;
+        const updated = Object.assign({}, target, {
+            title: (document.getElementById('editPostTitleInput').value || '').trim(),
+            category: document.getElementById('editPostCategorySelect').value
+        });
+        if (isTelegramVideoPost(target)) {
+            const cleanParts = editPartsDraft.filter(p => (p.url || '').trim());
+            const firstUrl = (cleanParts[0]?.url || target.telegramUrl || '').trim();
+            updated.parts = cleanParts.length ? cleanParts : [{ label: 'Part 1', url: firstUrl }];
+            updated.telegramUrl = firstUrl;
+            updated.targetUrl = firstUrl;
+            updated.image = normalizeGoogleDriveThumb((document.getElementById('editPostThumbInput').value || '').trim()) || target.image;
+            updated.requiredAds = parseInt(document.getElementById('editPostRequiredAdsSelect').value, 10);
+            updated.ad1Url = (document.getElementById('editPostAd1Input').value || '').trim();
+            updated.ad2Url = (document.getElementById('editPostAd2Input').value || '').trim();
+        }
+        await dbPutPost(updated);
+        cachedPosts = cachedPosts.map(p => p.id === updated.id ? updated : p);
+        await syncVaultToJsonBin(cachedPosts);
+        document.getElementById('editPostModal').classList.remove('open');
+        renderAdminPostsManager(); renderPublicGallery();
+        showToast('Saved & synced!');
+    }
+
+    async function handleSaveSettings() {
+        await saveSettingsToDB({
+            supabaseUrl: (document.getElementById('setSupabaseUrlInput').value || '').trim() || DEFAULT_SUPABASE_URL,
+            supabaseBucket: (document.getElementById('setSupabaseBucketInput').value || '').trim() || DEFAULT_SUPABASE_BUCKET,
+            supabaseAnonKey: (document.getElementById('setSupabaseKeyInput').value || '').trim() || DEFAULT_SUPABASE_ANON_KEY,
+            telegramBotToken: (document.getElementById('setTelegramBotTokenInput').value || '').trim(),
+            telegramChatId: (document.getElementById('setTelegramChatIdInput').value || '').trim(),
+            jsonBinId: (document.getElementById('setJsonBinIdInput').value || '').trim() || DEFAULT_JSONBIN_ID,
+            jsonBinMasterKey: (document.getElementById('setJsonBinMasterKeyInput').value || '').trim(),
+            ad1Url: (document.getElementById('setAd1Input').value || '').trim(),
+            ad2Url: (document.getElementById('setAd2Input').value || '').trim(),
+            countdownSeconds: Math.max(3, Math.min(60, parseInt(document.getElementById('setCountdownInput').value, 10) || 10)),
+            pin: (document.getElementById('setPinInput').value || '').trim() || '1814'
+        });
+        const res = await syncVaultToJsonBin(cachedPosts);
+        showToast(res.ok ? 'Settings saved & synced!' : 'Settings saved!');
+    }
+
+    function applyLanguageUI(lang) {
+        currentUiLang = (lang === 'en') ? 'en' : 'si';
+        document.getElementById('langSwitchLabel').textContent = t('langBtnLabel');
+        document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+        document.getElementById('drawerCatLabel').textContent = t('drawerCatLabel');
+        document.getElementById('drawerAdminLabel').textContent = t('drawerAdminLabel');
+        document.getElementById('heroBannerTitle').textContent = t('heroBannerTitle');
+        document.getElementById('heroBannerDesc').textContent = t('heroBannerDesc');
+        document.getElementById('bannerCatBtn').textContent = t('bannerCatBtn');
+        document.getElementById('exposeBannerTitle').textContent = t('exposeBannerTitle');
+        document.getElementById('exposeBannerDesc').textContent = t('exposeBannerDesc');
+        document.getElementById('bannerExposeBtn').textContent = t('bannerExposeBtn');
+        document.getElementById('emptyTitleText').textContent = t('emptyTitleText');
+        document.getElementById('emptyDescText').textContent = t('emptyDescText');
+        renderPublicGallery();
+    }
+
+    function checkDeepLink() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const postId = params.get('post') || params.get('item');
+            const partParam = parseInt(params.get('part') || '1', 10);
+            if (postId) {
+                focusedPostId = postId;
+                selectedPartIndex = isNaN(partParam) ? 0 : Math.max(0, partParam - 1);
+                renderFocusPostBanner();
+            }
+        } catch (e) {}
+    }
+
+    function bindEvents() {
+        document.getElementById('langSwitchBtn').addEventListener('click', () => {
+            const next = currentUiLang === 'si' ? 'en' : 'si';
+            try { localStorage.setItem(LANG_PREF_KEY, next); } catch (e) {}
+            applyLanguageUI(next);
+        });
+        document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+        document.getElementById('headerCatPillBtn').addEventListener('click', openDrawer);
+        document.getElementById('bannerCatBtn').addEventListener('click', openDrawer);
+        document.getElementById('bannerExposeBtn').addEventListener('click', () => selectCategory(EXPOSE_CATEGORY));
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+        document.getElementById('clearFocusPostBtn').addEventListener('click', () => { focusedPostId = null; selectedPartIndex = 0; renderFocusPostBanner(); });
+        document.getElementById('focusCopyPartLinkBtn').addEventListener('click', () => {
+            const val = document.getElementById('focusPartLinkInput').value;
+            if (val) copyTextToClipboard(val, 'Part link copied!');
+        });
+
+        document.getElementById('brandLogoBox').addEventListener('click', () => {
+            logoTapCounter++; clearTimeout(logoTapResetTimer);
+            if (logoTapCounter >= 10) { logoTapCounter = 0; openPinModal(); }
+            else logoTapResetTimer = setTimeout(() => { logoTapCounter = 0; }, 2500);
+        });
+        document.getElementById('searchInput').addEventListener('input', renderPublicGallery);
+        document.getElementById('drawerAdminBtn').addEventListener('click', () => { closeDrawer(); openPinModal(); });
+        document.getElementById('footerAdminBtn').addEventListener('click', openPinModal);
+
+        document.getElementById('exposeMediaFileInput').addEventListener('change', handleExposeFileSelected);
+        document.getElementById('exposeRemoveFileBtn').addEventListener('click', clearSelectedExposeFile);
+        document.getElementById('submitExposeMediaBtn').addEventListener('click', handleExposeMediaSubmit);
+
+        document.getElementById('closeLightboxBtn').addEventListener('click', closePhotoLightbox);
+        document.getElementById('lightboxCloseFooterBtn').addEventListener('click', closePhotoLightbox);
+        document.getElementById('closeUnlockBtn').addEventListener('click', closeAdUnlockModal);
+        document.getElementById('watchAd1Btn').addEventListener('click', () => triggerAdStep(1));
+        document.getElementById('watchAd2Btn').addEventListener('click', () => triggerAdStep(2));
+        document.getElementById('finalUnlockBtn').addEventListener('click', () => {
+            if (!currentUnlockData) return;
+            const ready = currentUnlockData.requiredAds === 1 ? ad1Completed : (ad1Completed && ad2Completed);
+            if (ready) window.open(currentUnlockData.targetUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('cancelPinBtn').addEventListener('click', closePinModal);
+        document.getElementById('verifyPinBtn').addEventListener('click', verifyAdminPin);
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdminDashboard);
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => switchAdminTab(b.getAttribute('data-tab'))));
+
+        document.getElementById('addTgPartBtn').addEventListener('click', () => addExtraPartRow('tgExtraPartsContainer'));
+        document.getElementById('addEditPartBtn').addEventListener('click', () => {
+            editPartsDraft.push({ label: 'Part ' + (editPartsDraft.length + 1), url: '' });
+            renderEditPartsList();
+        });
+
+        document.getElementById('tgThumbFileInput').addEventListener('change', handleTgThumbFileSelected);
+        document.getElementById('publishTgVideoBtn').addEventListener('click', publishTelegramVideo);
+        document.getElementById('photoCoverFilesInput').addEventListener('change', handleAdminPhotoFilesSelected);
+        document.getElementById('addPhotoUrlBtn').addEventListener('click', addUrlToPhotoBatch);
+        document.getElementById('clearPhotoBatchBtn').addEventListener('click', () => { photoBatch = []; renderPhotoBatchEditor(); });
+        document.getElementById('publishPhotoBtn').addEventListener('click', publishPhotoAlbum);
+        document.getElementById('manualForceSyncBtn').addEventListener('click', async () => {
+            const res = await syncVaultToJsonBin(cachedPosts);
+            showToast(res.ok ? 'Synced!' : 'Sync error');
+        });
+        document.getElementById('closeEditPostBtn').addEventListener('click', () => document.getElementById('editPostModal').classList.remove('open'));
+        document.getElementById('cancelEditPostBtn').addEventListener('click', () => document.getElementById('editPostModal').classList.remove('open'));
+        document.getElementById('saveEditPostBtn').addEventListener('click', saveEditedPost);
+        document.getElementById('addNewCategoryBtn').addEventListener('click', async () => {
+            const inp = document.getElementById('newCategoryNameInput');
+            const name = (inp.value || '').trim();
+            if (!name) return;
+            PUBLIC_CATEGORIES.push(name); rebuildCategoryArrays(PUBLIC_CATEGORIES); inp.value = '';
+            await saveCategoriesToDB(); showToast('Category added!');
+        });
+        document.getElementById('saveSettingsBtn').addEventListener('click', handleSaveSettings);
+    }
+
+    async function bootstrap() {
+        bindEvents();
+        try { const savedLang = localStorage.getItem(LANG_PREF_KEY); if (savedLang === 'si' || savedLang === 'en') currentUiLang = savedLang; } catch (e) {}
+        await loadSettingsFromDB();
+        await loadCategoriesFromDB();
+        await loadVaultFromDB();
+        applyLanguageUI(currentUiLang);
+        checkDeepLink();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrap);
+    else bootstrap();
+})();
+</script>
+</body>
+</html>
